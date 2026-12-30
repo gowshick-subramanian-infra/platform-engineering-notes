@@ -2,9 +2,13 @@
 
 `Kubernetes` · `Concept` · `Beginner`
 
-You ask Kubernetes for three copies of an app, and a few seconds later they're running. This page explains what happens in between, using something you already know: ordering food.
+Have you ever ordered food from an app? You tap a button, and the food comes to your door. You don't see the kitchen or the rider, but they do all the work.
 
-![Five steps from a food order matched to Kubernetes, and a diagram where kubectl, the controller manager, the scheduler and the kubelets all contact the API server, which saves state in etcd](../../images/deployment-flow-food-delivery.png)
+Kubernetes is similar. You type one command, `kubectl apply`, and your app starts running. This page shows who does the work in between.
+
+![Animated: an order for three Pods goes from you to the API server and etcd. The controller manager creates the Pods, the scheduler picks nodes and the kubelets start them. Then one Pod is deleted and replaced](../../images/deployment-flow-animated.svg)
+
+*The picture moves by itself. Read the line at the bottom, and watch the number of running Pods on the right. It starts again after 32 seconds.*
 
 ## New to Kubernetes? Six words first
 
@@ -83,7 +87,9 @@ kubectl apply -f nginx.yaml
 
 ## The most important idea
 
-Look at the arrows in the picture. **Everything goes through the API server.**
+**Everything goes through the API server.** Here is the same flow as a still picture. Look at where the arrows point:
+
+![Five steps from a food order matched to Kubernetes, and a diagram where kubectl, the controller manager, the scheduler and the kubelets all contact the API server, which saves state in etcd](../../images/deployment-flow-food-delivery.png)
 
 The controller manager doesn't send work to the scheduler, and the scheduler doesn't call the nodes. Each one watches the API server and does its own job when it sees something new. If one part stops for a minute, it catches up when it comes back.
 
