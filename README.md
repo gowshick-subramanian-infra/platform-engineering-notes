@@ -1,6 +1,14 @@
 # Platform engineering notes
 
-Kubernetes and OpenShift explained in plain words, with pictures and hands-on examples.
+Kubernetes, OpenShift and the basics behind them, explained in plain words with pictures and hands-on examples.
+
+## Why these notes exist
+
+These are topics I came across while working, troubleshooting production issues, or trying to understand something better. I've written them up here for my own reference, and for anyone who runs into the same questions.
+
+The examples are simplified, and the companies, names and numbers in them are made up.
+
+## How to use them
 
 Each page covers one topic. It starts with a picture, explains the words you need, and ends with something to try.
 
@@ -19,9 +27,15 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [Pod stuck in Pending](openshift/production-issues/pod-stuck-in-pending.md) | Production issue | Some experience | Upgrades, infra nodes, project selectors, and adding workers |
 
+## Infrastructure basics
+
+| Topic | Type | Level | What you'll learn |
+|---|---|---|---|
+| [Types of servers](infrastructure-basics/types-of-servers.md) | Concept | Beginner | What DNS, load balancers, databases and other servers do when you send money |
+
 ## How the pages are sorted
 
-Kubernetes and OpenShift have separate folders. Inside each one:
+Kubernetes and OpenShift have separate folders, and `infrastructure-basics` holds topics that aren't about either. Inside the Kubernetes and OpenShift folders:
 
 | Folder | What's in it |
 |---|---|
@@ -30,7 +44,7 @@ Kubernetes and OpenShift have separate folders. Inside each one:
 | `how-to` | Steps to do a task |
 | `production-issues` | Something broke: symptom, cause, fix and prevention |
 
-If a topic covers both, there's a page in each folder.
+If a topic covers both Kubernetes and OpenShift, there's a page in each folder.
 
 ## Related
 

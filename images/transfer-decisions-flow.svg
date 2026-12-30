@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 760' width='1200' height='760' role='img' aria-label='Flow chart of a transfer with three yes or no questions: is it really you, is there enough money, and does the other bank accept it'><style>.go{animation:go 1s linear infinite}@keyframes go{to{stroke-dashoffset:-20}}@media (prefers-reduced-motion:reduce){.go{animation:none}.mv{display:none}}</style><defs><marker id='g' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='3.6' markerHeight='3.6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker></defs><rect width='1200' height='760' rx='18' fill='#0d1117'/><text x='40' y='66' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='44' font-weight='800' fill='#e6edf3' text-anchor='start' >Will my money go through?</text>
+<text x='40' y='102' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='23' font-weight='400' fill='#a9b4c2' text-anchor='start' >Three questions decide it. Green means go on, red means stop.</text>
+<path class='go' d='M226 215H259' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M461 215H494' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M696 215H717' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M835 295V350' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M727 440H706' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M504 440H483' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M365 520V601' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M461 665H494' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M696 665H729' fill='none' stroke='#51cf66' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#g)'/>
+<path class='go' d='M943 215H964' fill='none' stroke='#ff6b6b' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#r)'/>
+<path class='go' d='M943 440H964' fill='none' stroke='#ff6b6b' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#r)'/>
+<path class='go' d='M257 440H236' fill='none' stroke='#ff6b6b' stroke-width='5' stroke-dasharray='12 8' marker-end='url(#r)'/>
+<rect x='36' y='163' width='188' height='104' rx='14' fill='#12251a' stroke='#51cf66' stroke-width='3'/>
+<text x='130' y='213' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >You tap Send</text>
+<text x='130' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >your phone</text>
+<rect x='271' y='163' width='188' height='104' rx='14' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='365' y='199' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Find the</text>
+<text x='365' y='224' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >bank&#x27;s address</text>
+<text x='365' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >DNS</text>
+<rect x='506' y='163' width='188' height='104' rx='14' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='600' y='199' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Pick a</text>
+<text x='600' y='224' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >free server</text>
+<text x='600' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >load balancer</text>
+<path d='M835 137L941 215L835 293L729 215z' fill='#1b2740' stroke='#74a7ff' stroke-width='3' stroke-linejoin='round'/>
+<text x='835' y='205' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >Is it</text>
+<text x='835' y='229' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >really you?</text>
+<text x='835' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#ffb454' text-anchor='middle' >login check</text>
+<rect x='976' y='163' width='188' height='104' rx='14' fill='#2a1a20' stroke='#ff6b6b' stroke-width='3'/>
+<text x='1070' y='213' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Log in again</text>
+<text x='1070' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >nothing was sent</text>
+<path d='M835 362L941 440L835 518L729 440z' fill='#1b2740' stroke='#74a7ff' stroke-width='3' stroke-linejoin='round'/>
+<text x='835' y='430' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >Enough</text>
+<text x='835' y='454' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >money?</text>
+<text x='835' y='477' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#ffb454' text-anchor='middle' >database</text>
+<rect x='976' y='388' width='188' height='104' rx='14' fill='#2a1a20' stroke='#ff6b6b' stroke-width='3'/>
+<text x='1070' y='438' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Refused</text>
+<text x='1070' y='477' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >money stays with you</text>
+<rect x='506' y='388' width='188' height='104' rx='14' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='600' y='424' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Take the money,</text>
+<text x='600' y='449' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >send it on</text>
+<text x='600' y='477' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >database + payments</text>
+<path d='M365 362L471 440L365 518L259 440z' fill='#1b2740' stroke='#74a7ff' stroke-width='3' stroke-linejoin='round'/>
+<text x='365' y='430' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >Other bank</text>
+<text x='365' y='454' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#e6edf3' text-anchor='middle' >says yes?</text>
+<text x='365' y='477' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#ffb454' text-anchor='middle' >payments</text>
+<rect x='36' y='388' width='188' height='104' rx='14' fill='#2a1a20' stroke='#ff6b6b' stroke-width='3'/>
+<text x='130' y='424' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Money comes</text>
+<text x='130' y='449' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >back to you</text>
+<text x='130' y='477' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >a refund</text>
+<rect x='271' y='613' width='188' height='104' rx='14' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='365' y='649' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Record it</text>
+<text x='365' y='674' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >as done</text>
+<text x='365' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >database</text>
+<rect x='506' y='613' width='188' height='104' rx='14' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='600' y='663' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Send the SMS</text>
+<text x='600' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >notification</text>
+<rect x='741' y='613' width='188' height='104' rx='14' fill='#12251a' stroke='#51cf66' stroke-width='3'/>
+<text x='835' y='663' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >All done!</text>
+<text x='835' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='400' fill='#ffb454' text-anchor='middle' >money sent</text>
+<rect x='847' y='306' width='50' height='30' rx='15' fill='#51cf66'/>
+<text x='872' y='328' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >YES</text>
+<rect x='686' y='356' width='50' height='30' rx='15' fill='#51cf66'/>
+<text x='711' y='378' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >YES</text>
+<rect x='377' y='544' width='50' height='30' rx='15' fill='#51cf66'/>
+<text x='402' y='566' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >YES</text>
+<rect x='923' y='132' width='50' height='30' rx='15' fill='#ff6b6b'/>
+<text x='948' y='154' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >NO</text>
+<rect x='923' y='357' width='50' height='30' rx='15' fill='#ff6b6b'/>
+<text x='948' y='379' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >NO</text>
+<rect x='222' y='357' width='50' height='30' rx='15' fill='#ff6b6b'/>
+<text x='247' y='379' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='800' fill='#0d1117' text-anchor='middle' >NO</text>
+<text x='1070' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='400' fill='#a9b4c2' text-anchor='middle' >At every NO, the</text>
+<text x='1070' y='676' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='400' fill='#a9b4c2' text-anchor='middle' >transfer stops safely.</text>
+<g class='mv'><circle r='16' fill='#ffb454' stroke='#fff3d6' stroke-width='3'/><text y='6' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='800' text-anchor='middle' fill='#0d1117'>₹</text><animateMotion dur='16s' repeatCount='indefinite' path='M130 157H835V215V382H365V607H835'/></g></svg>
