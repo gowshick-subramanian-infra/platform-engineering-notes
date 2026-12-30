@@ -16,19 +16,30 @@ A **server** is a program that waits for requests and answers them. People also 
 
 It's like a restaurant: the waiter, the chef and the cashier each have one job, and your meal needs all of them.
 
-## Follow the money
+## All the servers, and what each one does
 
-| Step | Server | What it does | Examples |
-|---|---|---|---|
-| 1 | **DNS**: the phone book | Turns a name like `bank.example.com` into an address the phone can use | BIND, Route 53 |
-| 2 | **Load balancer**: the traffic police | Receives the request and picks a healthy server to handle it | HAProxy, AWS ELB |
-| 3 | **Web server or API gateway**: the front desk | Receives the request and passes it to the right place | NGINX, Apache |
-| 4 | **Authentication**: the security guard | Checks that you are who you say you are | Keycloak, Active Directory |
-| 5 | **Application**: the manager | Checks your balance, limits and the bank's rules | Spring Boot, JBoss |
-| 6 | **Cache**: the sticky note | Keeps copies of data that's needed often, so it's quick to read | Redis, Memcached |
-| 7 | **Database**: the bank vault | Keeps the official record of balances and transfers | Oracle, PostgreSQL |
-| 8 | **Payment network**: the road to other banks | Moves the money to the other bank | UPI, IMPS, NEFT |
-| 9 | **Notification**: the messenger | Sends you the SMS, email or app alert | Amazon SNS, Postfix |
+**Part of your transfer.** The numbers match the moving picture above.
+
+| # | Server | Think of it as | What it does | Examples |
+|---|---|---|---|---|
+| 1 | **DNS server** | The phone book | Turns a name like `bank.example.com` into an IP address, which is the number computers use to find each other | BIND, Route 53 |
+| 2 | **Load balancer** | The traffic police | Receives every request and sends it to a server that's healthy and not too busy | HAProxy, AWS ELB |
+| 3 | **Web server or API gateway** | The front desk | Receives the secure (HTTPS) request, sends back pages and images, and passes the rest to the application server | NGINX, Apache |
+| 4 | **Authentication server** | The security guard | Checks who you are with a password, OTP or fingerprint, and keeps you logged in for a while | Keycloak, Active Directory |
+| 5 | **Application server** | The manager | Runs the bank's rules: is the balance enough, is it under the limit, does it look like fraud? | Tomcat, JBoss |
+| 6 | **Cache server** | The sticky note | Keeps copies of data that's needed often, such as your name or branch details, so the database has less work | Redis, Memcached |
+| 7 | **Database server** | The bank vault | Keeps the official record of accounts, balances and every transfer | Oracle, PostgreSQL, MySQL |
+| 8 | **Payment network** | The road to other banks | Carries the transfer to the other bank and brings back the result. It's a service shared by banks, not one server | UPI, IMPS, NEFT |
+| 9 | **Notification server** | The messenger | Tells you the result by SMS, email or app alert | Amazon SNS, Postfix |
+
+**Working behind the scenes.** These aren't part of your transfer, but the bank couldn't run without them.
+
+| # | Server | Think of it as | What it does | Examples |
+|---|---|---|---|---|
+| 10 | **File server** | The filing cabinet | Stores shared files, such as statements and reports | Samba, Windows File Server |
+| 11 | **Proxy server** | The gatekeeper | Stands between staff and the internet, and checks or blocks traffic | Squid |
+| 12 | **DHCP server** | The receptionist giving out badges | Gives each computer or ATM in the network its own IP address | Kea, Windows DHCP |
+| 13 | **Backup server** | The spare key | Keeps copies of databases and settings, so they can be restored after a problem | Veeam, Bacula |
 
 **Three things people often mix up**
 
@@ -46,18 +57,9 @@ The picture above shows **who** does each job. This one shows **what decides** t
 2. **Is there enough money?** The bank also checks your daily limit here. If either check fails, the transfer is refused and the money stays with you.
 3. **Does the other bank say yes?** The account may be closed, or not exist. Then the money comes back to you, which can take longer than the transfer itself. If you typed a number that belongs to **someone else**, the transfer can go through to them, so always check it first.
 
-## Behind the scenes
+## Two that sound the same
 
-These aren't part of your transfer, but the bank couldn't run without them.
-
-| Server | What it does | Examples |
-|---|---|---|
-| **File** | Stores shared files, such as statements and reports | Samba, Windows File Server |
-| **Proxy** | Stands between staff and the internet, and checks the traffic | Squid |
-| **DHCP** | Gives each device in an office an IP address | Kea, Windows DHCP |
-| **Backup** | Keeps copies, so data can be restored after a problem | Veeam, Bacula |
-
-**Proxy or reverse proxy?** A **proxy** stands in front of the users. A **reverse proxy** stands in front of the servers. NGINX in step 3 is a reverse proxy.
+**Proxy or reverse proxy?** A **proxy** stands in front of the users. A **reverse proxy** stands in front of the servers. NGINX, number 3 in the list, is often used as a reverse proxy.
 
 ## UPI, IMPS, NEFT or RTGS?
 
