@@ -17,9 +17,9 @@ Most business apps are split into three parts, called **tiers**: web, applicatio
 
 ## Part 1: The three tiers
 
-![Animated: a request for order 42 goes in three numbered steps from the browser to the web tier, the application tier and the database tier, and the response comes back in steps four to six. Next to each step you see what is sent](../images/three-tiers-animated.svg)
+![Animated: a request for order 42 goes from the browser to the web tier, the application tier and the database tier, and the response comes back the same way](../images/three-tiers-animated.svg)
 
-*All six steps are in one picture, so you don't have to wait. Follow the numbers on the arrows. The list shows what is sent at each step.*
+*The picture moves by itself. All steps are listed at the bottom. The black box shows what is sent at each step.*
 
 | Tier | What it does | Examples | Common port |
 |---|---|---|---|

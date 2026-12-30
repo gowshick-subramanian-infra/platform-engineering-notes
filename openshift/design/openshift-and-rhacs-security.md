@@ -14,9 +14,9 @@ But it doesn't tell you everything. Does this image contain a known vulnerabilit
 
 You need both. RHACS doesn't replace the OpenShift controls.
 
-![Animated: seven steps side by side. RHACS fails a build because of a vulnerable image, allows the fixed image at deploy time, then detects an unexpected process in the running Pod, sends an alert and deletes the Pod](../../images/rhacs-image-journey-animated.svg)
+![Animated: RHACS fails a build because of a vulnerable image, allows the fixed image at deploy time, then detects an unexpected process in the running Pod, sends an alert and deletes the Pod](../../images/rhacs-image-journey-animated.svg)
 
-*All seven steps are in one picture, so you don't have to wait. The policies in this example are set to enforce. More about that below.*
+*The picture moves by itself. All steps are listed at the bottom. The policies in this example are set to enforce. More about that below.*
 
 ## New to this? Words to know first
 

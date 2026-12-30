@@ -8,9 +8,9 @@ Trying again won't help. You have to type the **correct** PIN.
 
 `CrashLoopBackOff` is the same. Your app starts with something wrong, so it stops. Kubernetes starts it again, it stops again, and the wait gets longer each time.
 
-![Animated: eight steps side by side. Someone types the wrong PIN in a bank app again and again, and has to wait longer each time. After reading the message and typing the correct PIN, it works](../../images/crashloopbackoff-animated.svg)
+![Animated: someone types the wrong PIN in a bank app again and again, and has to wait longer each time. After reading the message and typing the correct PIN, it works](../../images/crashloopbackoff-animated.svg)
 
-*All eight steps are in one picture, so you don't have to wait. The blue lines say what happens in Kubernetes.*
+*The picture moves by itself. All steps are listed at the bottom.*
 
 | In the bank app | In Kubernetes |
 |---|---|

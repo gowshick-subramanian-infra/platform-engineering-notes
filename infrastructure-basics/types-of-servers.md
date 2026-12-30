@@ -4,9 +4,9 @@
 
 You tap "Send" in your banking app, and a few seconds later it's done. In between, several servers each do one small job. This page follows the money and explains each one.
 
-![Animated: a map of nine numbered servers between your phone and the bank, each shown as a person or object, with one line for the job of each server](../images/types-of-servers-animated.svg)
+![Animated: a coin moves from a phone through nine servers, each shown as a person or object: a phone book, traffic police, front desk, security guard, manager, sticky note, bank vault, other banks and a messenger](../images/types-of-servers-animated.svg)
 
-*All nine steps are in one picture, so you don't have to wait. Find the number on the map, and read its line below.*
+*The picture moves by itself. All steps are listed at the bottom. Follow the coin from number 1 to 9.*
 
 > This is a simplified example. A real bank has many more parts, such as fraud checks, firewalls and a second data centre.
 

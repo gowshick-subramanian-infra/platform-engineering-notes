@@ -6,9 +6,9 @@ Have you ever ordered food from an app? You tap a button, and the food comes to 
 
 Kubernetes is similar. You type one command, `kubectl apply`, and your app starts running. This page shows who does the work in between.
 
-![Animated: a map with numbers. An order for three Pods goes from you to the API server and etcd, the controller manager creates the Pods, the scheduler picks nodes and the kubelets start them. Then one Pod is deleted and replaced](../../images/deployment-flow-animated.svg)
+![Animated: an order for three Pods goes from you to the API server and etcd. The controller manager creates the Pods, the scheduler picks nodes and the kubelets start them. Then one Pod is deleted and replaced](../../images/deployment-flow-animated.svg)
 
-*All eight steps are in one picture, so you don't have to wait. Find the numbers 1 to 5 on the map, and read the lines below.*
+*The picture moves by itself. All steps are listed at the bottom. Watch the number of running Pods on the right.*
 
 ## New to Kubernetes? Six words first
 

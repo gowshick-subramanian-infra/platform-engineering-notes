@@ -11,9 +11,9 @@ It's the same problem in two moments:
 | `ErrImagePull` | The download has just failed |
 | `ImagePullBackOff` | Kubernetes is waiting before it tries again |
 
-![Animated: six steps side by side. A node asks the registry for tag 1.2.0, but only v1.2.0 exists. The Pod shows ErrImagePull, then ImagePullBackOff. After the tag is corrected, the image is downloaded and the Pod runs](../../images/image-pull-animated.svg)
+![Animated: a node asks the registry for tag 1.2.0, but only v1.2.0 exists. The Pod shows ErrImagePull, then ImagePullBackOff. After the tag is corrected, the image is downloaded and the Pod runs](../../images/image-pull-animated.svg)
 
-*All six steps are in one picture, so you don't have to wait. Compare the tag on the node with the tags in the registry.*
+*The picture moves by itself. All steps are listed at the bottom. Look at the tag on the left and the tags on the right.*
 
 > The shop in this example is made up, but the problem is a common one.
 

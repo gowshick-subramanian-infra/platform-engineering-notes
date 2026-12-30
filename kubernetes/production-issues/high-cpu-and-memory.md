@@ -9,9 +9,9 @@ The two behave very differently:
 - **Too little CPU:** the app gets **slow**, but keeps running.
 - **Too little memory:** the container is **killed** and restarted. You see `OOMKilled`.
 
-![Animated: five steps side by side. At the CPU limit the app is throttled and slow. At the memory limit the container is OOMKilled and restarted](../../images/cpu-memory-limit-animated.svg)
+![Animated: CPU and memory use grow up to the limit. At the CPU limit the app is throttled and slow. At the memory limit the container is OOMKilled and restarted](../../images/cpu-memory-limit-animated.svg)
 
-*All five steps are visible, so you don't have to wait. Follow the orange frame from left to right, and compare the two rows from step 3 on.*
+*The picture moves by itself. All steps are listed at the bottom. Compare what happens at the red line.*
 
 ## New to this? Words to know first
 

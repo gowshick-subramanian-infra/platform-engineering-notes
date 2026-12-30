@@ -6,9 +6,9 @@ The nodes are healthy. The Pods are `Running`. But users see **503 Service Unava
 
 It usually means that the request reached your cluster, but there was **no Pod ready to answer it**. This page shows how to find out why, step by step, and what's different about 502 and 504.
 
-![Animated: six steps side by side. In a new app, three Pods are Running but not Ready, so the Service has no ready endpoints and users get 503. The readiness probe uses the wrong port. After the fix, users get 200](../../images/http-503-animated.svg)
+![Animated: in a new app, three Pods are Running but not Ready, so the Service has no ready endpoints and users get 503. The readiness probe uses the wrong port. After the fix, users get 200](../../images/http-503-animated.svg)
 
-*All six steps are in one picture, so you don't have to wait. Watch the `0/1` in each Pod.*
+*The picture moves by itself. All steps are listed at the bottom. Watch the `0/1` next to each Pod.*
 
 > The shop in this example is made up, but the problem is a common one.
 
