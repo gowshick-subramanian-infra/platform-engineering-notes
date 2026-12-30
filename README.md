@@ -27,6 +27,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [ErrImagePull and ImagePullBackOff](kubernetes/production-issues/errimagepull.md) | Production issue | Beginner | Why a node can't download an image: wrong name, missing login or no network |
 | [HTTP 503 and 502](kubernetes/production-issues/http-503-and-502.md) | Production issue | Beginner | Why users get an error while the Pods are Running, and how to find the broken part |
 | [Rolling update failure](kubernetes/production-issues/rolling-update-failure.md) | Production issue | Beginner | How a release can take an app down, how to go back, and four ways to release safely |
+| [CPU and memory problems](kubernetes/production-issues/high-cpu-and-memory.md) | Production issue | Beginner | Why an app is slow or OOMKilled, how to find the cause, and how to set requests and limits |
 
 ## OpenShift
 
@@ -38,6 +39,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [OpenShift 4 vs 5](openshift/concepts/openshift-4-vs-5.md) | Concept | Beginner | What's new in OpenShift 5, how it differs from 4, and how to update |
 | [OpenShift security and RHACS](openshift/design/openshift-and-rhacs-security.md) | Design | Beginner | What OpenShift protects by itself, and what RHACS adds from build to running |
 | [Pod stuck in Pending](openshift/production-issues/pod-stuck-in-pending.md) | Production issue | Some experience | Upgrades, infra nodes, project selectors, and adding workers |
+| [CPU and memory problems](kubernetes/production-issues/high-cpu-and-memory.md) | Production issue | Beginner | Why an app is slow or OOMKilled, how to find the cause, and how to set requests and limits |
 
 ## Infrastructure basics
 

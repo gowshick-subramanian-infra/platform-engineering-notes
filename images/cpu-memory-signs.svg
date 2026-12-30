@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 640' width='1200' height='640' role='img' aria-label='Diagram: a slow app points to CPU throttling, restarts to OOMKilled, Evicted to a full node, and Pending to requests that do not fit'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='640' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>What do you see? Start here</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>Four signs, and where each one leads</text>
+<rect x='40' y='140' width='265' height='76' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='172' y='186' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#74a7ff'>The app is slow</text>
+<path d='M172 218V256' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='40' y='268' width='265' height='84' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='172' y='302' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#a9b4c2'>check</text>
+<text x='172' y='332' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='16.5' font-weight='700' text-anchor='middle' fill='#e6edf3'>kubectl top pods</text>
+<path d='M172 354V392' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='40' y='404' width='265' height='120' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='172' y='448' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>Throttled</text>
+<text x='172' y='488' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>CPU use is near its limit</text>
+<rect x='325' y='140' width='265' height='76' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='457' y='186' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#ff6b6b'>Pods restart</text>
+<path d='M457 218V256' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='325' y='268' width='265' height='84' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='457' y='302' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#a9b4c2'>check</text>
+<text x='457' y='332' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='16.5' font-weight='700' text-anchor='middle' fill='#e6edf3'>kubectl describe pod</text>
+<path d='M457 354V392' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='325' y='404' width='265' height='120' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='457' y='448' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>Memory limit reached</text>
+<text x='457' y='488' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Last State: OOMKilled</text>
+<rect x='610' y='140' width='265' height='76' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='742' y='186' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#ffb454'>Pod is Evicted</text>
+<path d='M742 218V256' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='610' y='268' width='265' height='84' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='742' y='302' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#a9b4c2'>check</text>
+<text x='742' y='332' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='16.5' font-weight='700' text-anchor='middle' fill='#e6edf3'>kubectl describe node</text>
+<path d='M742 354V392' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='610' y='404' width='265' height='120' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='742' y='448' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>The node is full</text>
+<text x='742' y='488' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='15.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>MemoryPressure or DiskPressure</text>
+<rect x='895' y='140' width='265' height='76' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='1027' y='186' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#51cf66'>Pod is Pending</text>
+<path d='M1027 218V256' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='895' y='268' width='265' height='84' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='1027' y='302' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#a9b4c2'>check</text>
+<text x='1027' y='332' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='16.5' font-weight='700' text-anchor='middle' fill='#e6edf3'>kubectl describe pod</text>
+<path d='M1027 354V392' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<rect x='895' y='404' width='265' height='120' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='1027' y='448' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>Requests don&#x27;t fit</text>
+<text x='1027' y='488' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Insufficient cpu or memory</text>
+<rect x='40' y='550' width='1120' height='62' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='600' y='589' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='600' text-anchor='middle' fill='#e6edf3'>Find the cause first. A higher limit only helps if the limit was really too low.</text></svg>
