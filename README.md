@@ -33,6 +33,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
 | [Types of servers](infrastructure-basics/types-of-servers.md) | Concept | Beginner | What DNS, load balancers, databases and other servers do when you send money |
+| [Three-tier architecture](infrastructure-basics/three-tier-architecture.md) | Design | Beginner | Web, application and database tiers, on-premises, in AWS and in a hybrid setup |
 
 ## How the pages are sorted
 

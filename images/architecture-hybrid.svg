@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 710' width='1200' height='710' role='img' aria-label='Hybrid: DNS decides whether users go to your data centre or to AWS. Both have a load balancer, web tier, application tier and database, joined by a private link that keeps the database copy up to date'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='710' rx='18' fill='#0d1117'/><text x='40' y='62' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='40' font-weight='800' fill='#e6edf3' text-anchor='start' >Hybrid</text>
+<text x='40' y='98' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='22' font-weight='400' fill='#a9b4c2' text-anchor='start' >On-premises is the main site. AWS adds capacity and works as the backup site</text>
+<g transform='translate(95,360)'><g transform='translate(-22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(0,10)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#51cf66'/></g></g>
+<text x='95' y='422' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='700' fill='#e6edf3' text-anchor='middle' >Users</text>
+<rect x='25' y='492' width='150' height='92' rx='12' fill='#161d28' stroke='#ffb454' stroke-width='3'/>
+<text x='100.0' y='534.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >DNS</text>
+<text x='100.0' y='560.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >decides which site</text>
+<path d='M95 436V480' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)' marker-start='url(#a)' stroke-dasharray='9 7'/>
+<rect x='225' y='125' width='935' height='250' rx='18' fill='none' stroke='#74a7ff' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='245' y='155' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#74a7ff' text-anchor='start' >Your data centre: the main site</text>
+<rect x='250' y='225' width='150' height='84' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='325.0' y='263.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Load balancer</text>
+<text x='325.0' y='289.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >behind a firewall</text>
+<rect x='450' y='169' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='535.0' y='199' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Web tier</text>
+<text x='535.0' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >NGINX</text>
+<rect x='472' y='213' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='234' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='472' y='250' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='271' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='472' y='287' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='308' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='665' y='169' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='750.0' y='199' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >App tier</text>
+<text x='750.0' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >Tomcat</text>
+<rect x='687' y='213' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='234' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='687' y='250' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='271' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='687' y='287' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='308' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<path d='M402 267H438' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M622 267H653' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M837 267H943' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M958 235v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#51cf66' stroke-width='3'/><ellipse cx='1033.0' cy='235' rx='75.0' ry='14' fill='#1c3a28' stroke='#51cf66' stroke-width='3'/>
+<text x='1033.0' y='273' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Main</text>
+<text x='1033.0' y='295' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >database</text>
+<rect x='225' y='430' width='935' height='250' rx='18' fill='none' stroke='#ffb454' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='245' y='460' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#ffb454' text-anchor='start' >AWS: extra capacity, and the backup site</text>
+<rect x='250' y='530' width='150' height='84' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='325.0' y='568.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Load balancer</text>
+<text x='325.0' y='594.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >ALB</text>
+<rect x='450' y='474' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='535.0' y='504' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Web tier</text>
+<text x='535.0' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >NGINX</text>
+<rect x='472' y='518' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='539' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='472' y='555' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='576' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='472' y='592' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='535.0' y='613' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='665' y='474' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='750.0' y='504' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >App tier</text>
+<text x='750.0' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >Tomcat</text>
+<rect x='687' y='518' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='539' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='687' y='555' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='576' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='687' y='592' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='750.0' y='613' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<path d='M402 572H438' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M622 572H653' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M837 572H943' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M958 540v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#a9b4c2' stroke-width='3'/><ellipse cx='1033.0' cy='540' rx='75.0' ry='14' fill='#1c3a28' stroke='#a9b4c2' stroke-width='3'/>
+<text x='1033.0' y='578' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Copy</text>
+<text x='1033.0' y='600' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >kept up to date</text>
+<path d='M140 345L180 345V267H238' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M140 385L200 385V572H238' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  stroke-dasharray='9 7'/>
+<path d='M1033 312V516' fill='none' stroke='#51cf66' stroke-width='5' stroke-linejoin='round' marker-end='url(#g)'  />
+<rect x='560' y='381' width='440' height='42' rx='21' fill='#12251a' stroke='#51cf66' stroke-width='3'/>
+<text x='780' y='408' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='700' fill='#e6edf3' text-anchor='middle' >Private link: VPN or Direct Connect</text>
+<text x='1046' y='408' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='700' fill='#51cf66' text-anchor='start' >copy</text></svg>

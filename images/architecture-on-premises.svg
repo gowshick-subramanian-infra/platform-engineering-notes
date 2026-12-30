@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630' width='1200' height='630' role='img' aria-label='On-premises: users pass a firewall and load balancer to a Kubernetes cluster with web and application Pods, then a primary database with a standby copy, all in your own data centre'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='630' rx='18' fill='#0d1117'/><text x='40' y='62' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='40' font-weight='800' fill='#e6edf3' text-anchor='start' >On-premises</text>
+<text x='40' y='98' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='22' font-weight='400' fill='#a9b4c2' text-anchor='start' >Everything runs in your own data centre, and your team manages all of it</text>
+<g transform='translate(95,300)'><g transform='translate(-22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(0,10)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#51cf66'/></g></g>
+<text x='95' y='360' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='700' fill='#e6edf3' text-anchor='middle' >Users</text>
+<rect x='175' y='130' width='985' height='390' rx='18' fill='none' stroke='#74a7ff' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='195' y='160' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#74a7ff' text-anchor='start' >Your data centre</text>
+<rect x='200' y='262' width='130' height='76' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='265.0' y='296.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Firewall</text>
+<text x='265.0' y='322.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >filters traffic</text>
+<rect x='365' y='262' width='150' height='76' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='440.0' y='296.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Load balancer</text>
+<text x='440.0' y='322.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >such as F5</text>
+<path d='M130 300H188' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M332 300H353' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M517 300H567' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<rect x='555' y='180' width='400' height='250' rx='18' fill='none' stroke='#a9b4c2' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='575' y='210' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#a9b4c2' text-anchor='start' >One Kubernetes cluster</text>
+<rect x='572' y='222' width='160' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='652.0' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Web tier</text>
+<text x='652.0' y='398' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >NGINX</text>
+<rect x='594' y='266' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='652.0' y='287' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='594' y='303' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='652.0' y='324' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='594' y='340' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='652.0' y='361' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='778' y='222' width='160' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='858.0' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >App tier</text>
+<text x='858.0' y='398' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >Tomcat</text>
+<rect x='800' y='266' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='858.0' y='287' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='800' y='303' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='858.0' y='324' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='800' y='340' width='116' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='858.0' y='361' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<path d='M734 317H765' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M940 280H985' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M1000 234v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#51cf66' stroke-width='3'/><ellipse cx='1075.0' cy='234' rx='75.0' ry='14' fill='#1c3a28' stroke='#51cf66' stroke-width='3'/>
+<text x='1075.0' y='272' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Primary</text>
+<text x='1075.0' y='294' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >database</text>
+<path d='M1000 399v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#a9b4c2' stroke-width='3'/><ellipse cx='1075.0' cy='399' rx='75.0' ry='14' fill='#1c3a28' stroke='#a9b4c2' stroke-width='3'/>
+<text x='1075.0' y='437' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Standby</text>
+<text x='1075.0' y='459' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >a live copy</text>
+<path d='M1075 318V373' fill='none' stroke='#51cf66' stroke-width='5' stroke-linejoin='round' marker-end='url(#g)'  />
+<text x='1062' y='350' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='600' fill='#51cf66' text-anchor='end' >copy</text>
+<text x='660' y='482' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='400' fill='#a9b4c2' text-anchor='middle' >The web and app tiers can share one cluster, each in its own namespace.</text>
+<text x='40' y='577' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='17' font-weight='400' fill='#a9b4c2' text-anchor='start' >You also manage</text>
+<rect x='200.0' y='545' width='231.0' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='315.5' y='572.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Storage</text>
+<text x='315.5' y='598.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >disks</text>
+<rect x='443.0' y='545' width='231.0' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='558.5' y='572.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Monitoring</text>
+<text x='558.5' y='598.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >Prometheus</text>
+<rect x='686.0' y='545' width='231.0' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='801.5' y='572.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Backup</text>
+<text x='801.5' y='598.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >another site</text>
+<rect x='929.0' y='545' width='231.0' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='1044.5' y='572.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Images</text>
+<text x='1044.5' y='598.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >Harbor, Nexus</text></svg>

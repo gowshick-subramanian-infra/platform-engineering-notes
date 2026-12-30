@@ -1,0 +1,65 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 670' width='1200' height='670' role='img' aria-label='AWS: users get the address from Route 53, then reach a load balancer in a public subnet. Web and application Pods on EKS and an RDS primary and standby database are in private subnets'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='670' rx='18' fill='#0d1117'/><text x='40' y='62' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='40' font-weight='800' fill='#e6edf3' text-anchor='start' >AWS cloud</text>
+<text x='40' y='98' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='22' font-weight='400' fill='#a9b4c2' text-anchor='start' >AWS manages the hardware. You manage your app, data and settings</text>
+<g transform='translate(95,330)'><g transform='translate(-22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(22,0)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#74a7ff'/></g><g transform='translate(0,10)'><circle cy='-15' r='13' fill='#f1c9a5'/><path d='M-20 24v-7a20 17 0 0 1 40 0v7z' fill='#51cf66'/></g></g>
+<text x='95' y='392' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='700' fill='#e6edf3' text-anchor='middle' >Users</text>
+<rect x='25' y='150' width='150' height='72' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='100.0' y='182.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Route 53</text>
+<text x='100.0' y='208.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >gives the address</text>
+<path d='M95 290V234' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)' marker-start='url(#a)' stroke-dasharray='9 7'/>
+<rect x='200' y='130' width='960' height='430' rx='18' fill='none' stroke='#ffb454' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='220' y='160' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#ffb454' text-anchor='start' >AWS Region</text>
+<rect x='225' y='172' width='910' height='370' rx='18' fill='none' stroke='#a9b4c2' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='245' y='202' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#a9b4c2' text-anchor='start' >VPC: your private network</text>
+<rect x='245' y='214' width='190' height='250' rx='18' fill='none' stroke='#ffb454' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='265' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#ffb454' text-anchor='start' >Public subnet</text>
+<rect x='262' y='280' width='156' height='100' rx='12' fill='#161d28' stroke='#ffb454' stroke-width='3'/>
+<text x='340.0' y='326.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Load balancer</text>
+<text x='340.0' y='352.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >ALB + WAF filter</text>
+<path d='M130 330H250' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<rect x='455' y='214' width='660' height='250' rx='18' fill='none' stroke='#51cf66' stroke-width='3' stroke-dasharray='10 7'/>
+<text x='475' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='19' font-weight='700' fill='#51cf66' text-anchor='start' >Private subnets: not reachable from the internet</text>
+<path d='M420 330H478' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<rect x='490' y='258' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='575.0' y='288' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Web tier</text>
+<text x='575.0' y='434' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >NGINX</text>
+<rect x='512' y='302' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='575.0' y='323' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='512' y='339' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='575.0' y='360' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='512' y='376' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='575.0' y='397' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='700' y='258' width='170' height='190' rx='14' fill='#161d28' stroke='#74a7ff' stroke-width='3'/>
+<text x='785.0' y='288' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >App tier</text>
+<text x='785.0' y='434' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15' font-weight='400' fill='#ffb454' text-anchor='middle' >Tomcat</text>
+<rect x='722' y='302' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='785.0' y='323' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='722' y='339' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='785.0' y='360' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<rect x='722' y='376' width='126' height='30' rx='7' fill='#1b2740' stroke='#74a7ff' stroke-width='1.5'/>
+<text x='785.0' y='397' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='16' font-weight='600' fill='#e6edf3' text-anchor='middle' >Pod</text>
+<path d='M662 345H688' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M872 300H935' fill='none' stroke='#a9b4c2' stroke-width='5' stroke-linejoin='round' marker-end='url(#a)'  />
+<path d='M950 268v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#51cf66' stroke-width='3'/><ellipse cx='1025.0' cy='268' rx='75.0' ry='14' fill='#1c3a28' stroke='#51cf66' stroke-width='3'/>
+<text x='1025.0' y='306' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Primary</text>
+<text x='1025.0' y='328' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >RDS, zone A</text>
+<path d='M950 376v62a75.0 14 0 0 0 150 0v-62' fill='#12251a' stroke='#a9b4c2' stroke-width='3'/><ellipse cx='1025.0' cy='376' rx='75.0' ry='14' fill='#1c3a28' stroke='#a9b4c2' stroke-width='3'/>
+<text x='1025.0' y='414' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18.5' font-weight='700' fill='#e6edf3' text-anchor='middle' >Standby</text>
+<text x='1025.0' y='436' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >RDS, zone B</text>
+<path d='M1025 348V350' fill='none' stroke='#51cf66' stroke-width='5' stroke-linejoin='round' marker-end='url(#g)'  />
+<text x='680' y='502' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='18' font-weight='400' fill='#a9b4c2' text-anchor='middle' >Pods run on Amazon EKS. The standby database is in another zone.</text>
+<text x='40' y='617' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='17' font-weight='400' fill='#a9b4c2' text-anchor='start' >AWS services</text>
+<rect x='200.0' y='585' width='182.4' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='291.2' y='612.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >S3</text>
+<text x='291.2' y='638.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >files</text>
+<rect x='394.4' y='585' width='182.4' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='485.59999999999997' y='612.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >CloudWatch</text>
+<text x='485.59999999999997' y='638.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >monitoring</text>
+<rect x='588.8' y='585' width='182.4' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='680.0' y='612.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >IAM</text>
+<text x='680.0' y='638.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >who can do what</text>
+<rect x='783.2' y='585' width='182.4' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='874.4000000000001' y='612.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >Secrets Mgr</text>
+<text x='874.4000000000001' y='638.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >passwords</text>
+<rect x='977.6' y='585' width='182.4' height='62' rx='12' fill='#161d28' stroke='#3b475a' stroke-width='3'/>
+<text x='1068.8' y='612.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='20' font-weight='700' fill='#e6edf3' text-anchor='middle' >ECR</text>
+<text x='1068.8' y='638.0' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='15.5' font-weight='400' fill='#a9b4c2' text-anchor='middle' >images</text></svg>
