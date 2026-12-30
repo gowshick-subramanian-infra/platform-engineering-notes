@@ -4,52 +4,87 @@
 
 A new version is released with a rolling update. A few minutes later, users get **HTTP 503**.
 
-A rolling update should prevent exactly this. This page explains how it works, why it can still fail, how to get back quickly, and how to stop it happening again. At the end, you can cause the incident yourself on a practice cluster and fix it.
+A rolling update should prevent exactly this. This page explains how it works, why it can still fail, how to get back quickly, and how to stop it happening again.
 
-## What is what?
+![Animated: a broken version is released with two settings. With maxUnavailable 0 the old Pods stay and users see no error. With 100 percent all old Pods are deleted and users get 503 until the rollback](../../images/rollout-failure-animated.svg)
 
-![Diagram: a Deployment owns one ReplicaSet per version. Each ReplicaSet owns its Pods. The Service sends traffic to Ready Pods of both versions](../../images/rollout-what-is-what.svg)
+*The picture moves by itself. Compare the two sides: it's the same broken version.*
 
-**The parts**
+> The payment service in this example is made up, but the problem is a common one.
+
+## New to this? Words to know first
+
+If Kubernetes itself is new to you, read [Start here](../../start-here.md) first.
 
 | Word | Meaning |
 |---|---|
 | **Deployment** | What you want: which version, and how many Pods |
 | **ReplicaSet** | Keeps the right number of Pods of **one** version. Each version has its own |
-| **Pod** | One running copy of the app |
-| **Service** | Sends traffic to Pods that are Ready, whatever their version |
-
-**The update**
-
-| Word | Meaning |
-|---|---|
-| **Rollout** | The change from one version to the next |
-| **Rolling update** | A rollout that replaces the Pods a few at a time |
+| **Rolling update** | Replaces the Pods a few at a time |
 | **Rollback** | Going back to the version before |
-| **Revision** | A numbered version in the history of a Deployment |
-
-**The settings that protect you**
-
-| Word | Meaning |
-|---|---|
 | **Readiness probe** | A check that decides if a Pod may get traffic |
 | **maxSurge** | How many **extra** Pods may exist during the update |
 | **maxUnavailable** | How many Pods may be **missing** during the update |
-| **minReadySeconds** | How long a new Pod must stay Ready before it counts |
-| **progressDeadlineSeconds** | How long Kubernetes waits before it reports a stuck update. The default is 10 minutes |
 
-New to Kubernetes itself? Read [Start here](../../start-here.md) first.
+![Diagram: a Deployment owns one ReplicaSet per version. Each ReplicaSet owns its Pods. The Service sends traffic to Ready Pods of both versions](../../images/rollout-parts.svg)
+
+During an update, the Pods of both versions run side by side. The Service sends traffic to every Pod that's Ready, whatever its version.
 
 ## How a rolling update should work
 
 ![Animated: with maxSurge 1 and maxUnavailable 0, one new Pod starts, becomes Ready, and only then an old Pod is removed, until all three Pods run version 2](../../images/rollout-good-animated.svg)
 
-*The picture moves by itself. Follow the red Pod until it turns green.*
+*Follow the red Pod until it turns green.*
 
 1. Kubernetes starts one new Pod.
 2. It waits until the **readiness probe** succeeds.
 3. Only then it removes one old Pod.
 4. It repeats this until all Pods run the new version.
+
+## Basic syntax
+
+### The settings in YAML
+
+They're in the Deployment, under `strategy`:
+
+```yaml
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+```
+
+| Line | What it means |
+|---|---|
+| `replicas: 3` | You want three Pods |
+| `strategy:` | How to replace old Pods with new ones |
+| `type: RollingUpdate` | A few at a time. This is the default. The other type is `Recreate` |
+| `maxSurge: 1` | One extra Pod is allowed, so at most 4 during the update |
+| `maxUnavailable: 0` | No Pod may be missing, so at least 3 always work |
+
+Both settings accept a number, such as `1`, or a percentage of the replicas, such as `25%`.
+
+### The rollout commands
+
+```text
+kubectl  rollout  status      deployment/payment  -n production
+         |        |           |                   |
+         group    what to do  type/name           namespace
+```
+
+| Command | What it does |
+|---|---|
+| `kubectl set image deployment/payment payment=<new-image>` | Releases a new image. The first `payment` is the Deployment, the second is the container |
+| `kubectl rollout status deployment/payment` | Shows the progress, and waits until it's done |
+| `kubectl rollout history deployment/payment` | Lists the versions you can go back to |
+| `kubectl rollout undo deployment/payment` | Goes back to the version before |
+| `kubectl rollout pause deployment/payment` | Stops the update for now |
+| `kubectl rollout resume deployment/payment` | Continues it |
+
+**What starts a rollout?** Any change to the Pod template, such as a new image, a new variable or a new label. Changing only `replicas` doesn't start one.
 
 ### maxSurge and maxUnavailable in numbers
 
@@ -67,8 +102,6 @@ They can't both be 0, because then nothing could be replaced.
 ## So how can it fail?
 
 **With the default settings and a good readiness probe, a broken version doesn't take the app down.** The first new Pod never becomes Ready, so the update stops there, and the old Pods stay.
-
-![Animated: a broken version is released with two settings. With maxUnavailable 0 the old Pods stay and users see no error. With 100 percent all old Pods are deleted and users get 503 until the rollback](../../images/rollout-failure-animated.svg)
 
 If users do see errors, one of these protections was missing:
 

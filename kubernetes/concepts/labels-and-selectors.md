@@ -2,24 +2,29 @@
 
 `Kubernetes` · `Concept` · `Beginner`
 
-This page has two parts. **Part 1** explains the idea in simple words. **Part 2** has the details, for when you need them. At the end there's an example you can run yourself.
+A **label** is a small tag on an object, such as `app=web`. A **selector** finds every object that has that tag.
 
-## Part 1: The basics
+Kubernetes uses this everywhere. A Service finds its Pods by their labels, and so does a Deployment. If a label is wrong, traffic goes to the wrong Pod, or to no Pod at all.
 
-### Why do we need labels?
+![Animated: six selectors are tried on the same four Pods, and the matching Pods turn green each time](../../images/labels-selectors-animated.svg)
 
-A **Pod** is one running copy of your app. Pods don't live long. When one is replaced, the new Pod gets a **new name** and a **new IP address**:
+*The picture moves by itself. It tries one selector after another on the same four Pods.*
 
-```text
-Yesterday:  web-58d7786f9d-5nkdh   10.244.1.17
-Today:      web-58d7786f9d-zf7fq   10.244.1.23
-```
+> The shop in this example is made up, but the problem is a common one.
 
-So Kubernetes can't use a fixed list of names to find your app. It needs something that stays the same. That's the **label**.
+## New to this? Words to know first
 
-### What is a label?
+If Kubernetes itself is new to you, read [Start here](../../start-here.md) first.
 
-A label is a small tag on an object. It has a **key** and a **value**:
+| Word | Meaning |
+|---|---|
+| **Label** | A tag on an object. It has a key and a value |
+| **Selector** | A search for objects with certain labels |
+| **Pod** | One running copy of the app |
+| **Deployment** | Keeps the right number of Pods running |
+| **Service** | A fixed name for a group of Pods. It sends traffic only to Ready ones |
+
+A label has two parts, and you choose both:
 
 ```text
 app = web
@@ -27,69 +32,109 @@ app = web
 key   value
 ```
 
-You choose both. This Pod has two labels:
+## Why does Kubernetes need labels?
 
-```yaml
-metadata:
-  name: web-1
-  labels:
-    app: web             # which app?
-    tier: frontend       # which part of the app?
+Pods don't live long. When one is replaced, the new Pod gets a **new name** and a **new IP address**:
+
+```text
+Yesterday:  web-58d7786f9d-5nkdh   10.244.1.17
+Today:      web-58d7786f9d-zf7fq   10.244.1.23
 ```
 
-A label does nothing by itself. It only describes the Pod.
+So Kubernetes can't use a fixed list of names. The label stays the same, and that's how it finds the new Pod.
 
-### What is a selector?
+## How they work together
 
-A selector is a search. It says: **"find everything with these labels."**
-
-```yaml
-selector:
-  app: web
-  tier: frontend
-```
-
-This finds every Pod that has **both** labels. Names and IP addresses don't matter.
-
-### How do they work together?
-
-![Diagram: a Deployment and a Service both select app=web and tier=frontend. Three web Pods match. The api Pod has tier=backend and does not match](../../images/labels-what-is-what.svg)
+![Diagram: a Deployment and a Service both select app=web and tier=frontend. Three web Pods match. The api Pod has tier=backend and does not match](../../images/labels-overview.svg)
 
 1. Three Pods have the labels `app=web` and `tier=frontend`.
 2. The **Deployment** uses a selector to count its Pods. It keeps three of them running.
 3. The **Service** uses a selector to know where to send the users' traffic.
 4. The `api` Pod has `tier=backend`. One label is different, so it isn't selected.
 
-When a Pod is replaced, the new one gets the same labels. The Service finds it, and starts to use it as soon as it's Ready. You don't have to change anything.
+When a Pod is replaced, the new one gets the same labels. The Service starts to use it as soon as it's Ready. You don't have to change anything.
 
-### Try it: three commands
+## Basic syntax
 
-```bash
-kubectl get pods --show-labels             # show the labels of all Pods
-kubectl get pods -l app=web                # find Pods with this label
-kubectl label pod <pod> team=payments      # add a label to a Pod
+You write labels in two places: in a **YAML file**, and in a **kubectl command**. The meaning is the same, but the sign is different:
+
+| Where | Sign | Example |
+|---|---|---|
+| YAML file | `:` and a space | `app: web` |
+| kubectl command | `=` without spaces | `app=web` |
+
+### A label in YAML
+
+```yaml
+metadata:
+  labels:
+    <key>: <value>
 ```
 
-`-l` is short for label.
+A complete Pod with two labels:
 
-### The words again
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-1
+  labels:
+    app: web
+    tier: frontend
+spec:
+  containers:
+    - name: web
+      image: nginxinc/nginx-unprivileged:1.28
+```
 
-| Word | In simple words | Example |
-|---|---|---|
-| **Label** | A tag on an object | `app=web` |
-| **Selector** | A search for tags | `app=web,tier=frontend` |
-| **Deployment** | Keeps the right number of Pods running | 3 `web` Pods |
-| **Service** | One fixed address that sends traffic to the Pods | `web` |
+| Line | What it means |
+|---|---|
+| `kind: Pod` | The type of object you create |
+| `metadata:` | Information **about** the object: its name and its labels |
+| `name: web-1` | The name. Only one Pod in the namespace can have it |
+| `labels:` | The list of labels starts here |
+| `app: web` | First label: the key is `app`, the value is `web` |
+| `tier: frontend` | Second label. Add one line for each label |
+| `spec:` | What the object should do: here, which container to run |
 
-**That's the whole idea: labels describe, selectors find.** If a label and a selector don't match, the Pod isn't found, and that's the cause of most label problems.
+**Three things beginners get wrong**
 
----
+- **Spaces matter.** Each label must be further to the right than `labels:`, normally by two spaces. Never use tabs.
+- **Leave a space after the colon.** `app: web` is right, `app:web` is wrong.
+- **Put quotes around numbers, and around `true` and `false`.** Write `version: "2"`, because a label value must be text.
 
-## Part 2: The details
+### A selector in YAML
 
-The next sections show how to write labels and selectors, who uses them, and what can go wrong.
+```yaml
+selector:
+  <key>: <value>
+```
 
-## Labels in YAML
+It looks like a label, but it does the opposite: a label says **"I am web"**, and a selector says **"I'm looking for web"**.
+
+### Labels in a command
+
+```text
+kubectl  get    pods    -l        app=web
+         |      |       |         |
+         action object  "search   the label you
+                type    by label" are looking for
+```
+
+```text
+kubectl  label  pod     web-1     team=payments
+         |      |       |         |
+         action object  name of   the label you
+                type    the Pod   want to add
+```
+
+| You type | What happens |
+|---|---|
+| `team=payments` | Adds the label |
+| `team=billing --overwrite` | Changes a label that already exists |
+| `team-` | Removes the label. There's a minus at the end, and no value |
+
+## Labels in a Deployment
 
 A Deployment has labels in three places. Beginners often mix them up:
 
@@ -120,6 +165,16 @@ spec:
             - containerPort: 8080
 ```
 
+| Place | Its question | What happens without it |
+|---|---|---|
+| **1** `metadata.labels` | How do I find this **Deployment**? | Nothing breaks. You just can't search for it |
+| **2** `spec.selector` | Which Pods are mine? | The Deployment is rejected |
+| **3** `template.metadata.labels` | Which labels does each new Pod get? | The Deployment is rejected |
+
+The `template` is the pattern for the Pods. Kubernetes uses it each time it makes a new one.
+
+**The rules**
+
 - Everything in **2** must also be in **3**. If not, Kubernetes rejects the Deployment.
 - **3** may have more labels than **2**, such as `env: prod` here.
 - You can't change **2** later. You'd have to delete the Deployment and create it again.
@@ -147,10 +202,6 @@ They're all made from the same template. If you need a frontend and a backend, c
 Between the Deployment and its Pods there's a ReplicaSet. It adds one more label, `pod-template-hash`, to keep old and new versions apart. Don't change that one.
 
 ## How to write a selector
-
-![Animated: six selectors are tried on the same four Pods, and the matching Pods turn green each time](../../images/labels-selectors-animated.svg)
-
-*The picture moves by itself. It tries one selector after another.*
 
 | Selector | Finds objects where |
 |---|---|
@@ -297,153 +348,9 @@ Kubernetes also recommends shared names such as `app.kubernetes.io/name`, `app.k
 - **Never put passwords or personal data in a label.** Anyone who can view the object can read it.
 - Don't use a label that changes, such as the version, in a Deployment's selector.
 
-## Check yourself
+## Try it yourself
 
-<details><summary>1. A Service has the selector <code>app: web</code>. Four Pods have <code>app=web</code>, and one of them is a backend. Where does the traffic go?</summary>
-
-To all four Pods that are Ready, including the backend. The Service doesn't know that you meant only the frontend.
-</details>
-
-<details><summary>2. Does <code>env!=prod</code> find a Pod without an <code>env</code> label?</summary>
-
-Yes. To leave those out, use <code>env,env!=prod</code>: the label must exist, and it must not be <code>prod</code>.
-</details>
-
-<details><summary>3. You change a label on a running Pod so that its Deployment no longer matches. Is the Pod deleted?</summary>
-
-No. It keeps running on its own, and the ReplicaSet creates a new Pod in its place.
-</details>
-
-## Remember this
-
-- **Labels** describe objects. **Selectors** find them.
-- Service selector = labels in the **Pod template**, not the labels of the Deployment.
-- A comma means **and**.
-- Service not working? Check `Endpoints` first.
-
-## Read more
-
-- [Labels and selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
-- [Recommended labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/)
-- [Rolling update failure](../production-issues/rolling-update-failure.md)
-
-## The flow in one view
-
-The same steps as plain text, so you can copy them into your own notes.
-
-```text
-================================================================================
-                  LABELS AND SELECTORS: FROM LABEL TO TRAFFIC
-================================================================================
-
-[ 1. HOW THEY CONNECT ]
-=======================
-Purpose: Labels describe a Pod. Selectors find it.
-
-  YOU CREATE A DEPLOYMENT
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 1. Pod Template                                                              │
-│    - Every new Pod gets the same labels: app=web, tier=frontend.             │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 2. Deployment Selector                                                       │
-│    - "Which Pods are mine?" It must match the Pod template.                  │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 3. Service Selector                                                          │
-│    - "Which Pods get traffic?"                                               │
-│      Labels match, Pod is Ready : the Pod gets traffic                       │
-│      Labels don't match         : no traffic, and no warning                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-
-[ 2. FIND OBJECTS ]
-===================
-Purpose: Search with kubectl.
-
-  WHICH PODS DO I NEED?
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 1. See the Labels                                                            │
-│    - kubectl get pods --show-labels                                          │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 2. Search                                                                    │
-│      -l app=web                     one label                                │
-│      -l app=web,tier=frontend       both labels                              │
-│      -l 'env in (prod,staging)'     one of these values                      │
-│      -l '!tier'                     the label does not exist                 │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-
-[ 3. THE SERVICE DOESN'T WORK ]
-===============================
-Purpose: Compare the labels.
-
-  ERRORS, OR THE WRONG PAGE
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 1. Check the Endpoints                                                       │
-│    - kubectl describe service web                                            │
-│      Empty           : a typo in the selector, or no Pod is Ready            │
-│      Too many Pods   : the selector is too general                           │
-│      The right Pods  : labels are fine. Check targetPort and the app         │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 2. Search With the Same Selector                                             │
-│    - kubectl get pods -l <selector of the Service> --show-labels             │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 3. Fix the Selector                                                          │
-│    - Correct it in the YAML file too.                                        │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-
-[ 4. LOOK AT ONE BAD POD ]
-==========================
-Purpose: Take it out of traffic, but keep it.
-
-  ONE POD BEHAVES STRANGELY
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 1. Change Its Label                                                          │
-│    - kubectl label pod <pod> tier=debug --overwrite                          │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 2. A New Pod Takes Its Place                                                 │
-│    - The old one keeps running, without traffic from the Service.            │
-└──────┬───────────────────────────────────────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ 3. Investigate, Then Delete                                                  │
-│    - kubectl logs <pod>                                                      │
-│    - kubectl delete pod <pod>                                                │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-================================================================================
-```
-
-## Real-time example: some requests go to the wrong Pod
-
-### The problem
+**The problem: some requests go to the wrong Pod**
 
 A shop has a frontend, `web`, with 3 Pods. The team adds a backend, `api`, with 1 Pod. Both have the label `app=web`, because both belong to the web shop.
 
@@ -595,3 +502,147 @@ kubectl delete namespace label-lab
 1. A Service selector needs enough labels to find **only** the right Pods
 2. After every new Service, check the number of endpoints
 3. Every part of an app gets its own `tier` label
+
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                  LABELS AND SELECTORS: FROM LABEL TO TRAFFIC
+================================================================================
+
+[ 1. HOW THEY CONNECT ]
+=======================
+Purpose: Labels describe a Pod. Selectors find it.
+
+  YOU CREATE A DEPLOYMENT
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Pod Template                                                              │
+│    - Every new Pod gets the same labels: app=web, tier=frontend.             │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Deployment Selector                                                       │
+│    - "Which Pods are mine?" It must match the Pod template.                  │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Service Selector                                                          │
+│    - "Which Pods get traffic?"                                               │
+│      Labels match, Pod is Ready : the Pod gets traffic                       │
+│      Labels don't match         : no traffic, and no warning                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. FIND OBJECTS ]
+===================
+Purpose: Search with kubectl.
+
+  WHICH PODS DO I NEED?
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. See the Labels                                                            │
+│    - kubectl get pods --show-labels                                          │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Search                                                                    │
+│      -l app=web                     one label                                │
+│      -l app=web,tier=frontend       both labels                              │
+│      -l 'env in (prod,staging)'     one of these values                      │
+│      -l '!tier'                     the label does not exist                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. THE SERVICE DOESN'T WORK ]
+===============================
+Purpose: Compare the labels.
+
+  ERRORS, OR THE WRONG PAGE
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Check the Endpoints                                                       │
+│    - kubectl describe service web                                            │
+│      Empty           : a typo in the selector, or no Pod is Ready            │
+│      Too many Pods   : the selector is too general                           │
+│      The right Pods  : labels are fine. Check targetPort and the app         │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Search With the Same Selector                                             │
+│    - kubectl get pods -l <selector of the Service> --show-labels             │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Fix the Selector                                                          │
+│    - Correct it in the YAML file too.                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 4. LOOK AT ONE BAD POD ]
+==========================
+Purpose: Take it out of traffic, but keep it.
+
+  ONE POD BEHAVES STRANGELY
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Change Its Label                                                          │
+│    - kubectl label pod <pod> tier=debug --overwrite                          │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. A New Pod Takes Its Place                                                 │
+│    - The old one keeps running, without traffic from the Service.            │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Investigate, Then Delete                                                  │
+│    - kubectl logs <pod>                                                      │
+│    - kubectl delete pod <pod>                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
+## Check yourself
+
+<details><summary>1. A Service has the selector <code>app: web</code>. Four Pods have <code>app=web</code>, and one of them is a backend. Where does the traffic go?</summary>
+
+To all four Pods that are Ready, including the backend. The Service doesn't know that you meant only the frontend.
+</details>
+
+<details><summary>2. Does <code>env!=prod</code> find a Pod without an <code>env</code> label?</summary>
+
+Yes. To leave those out, use <code>env,env!=prod</code>: the label must exist, and it must not be <code>prod</code>.
+</details>
+
+<details><summary>3. You change a label on a running Pod so that its Deployment no longer matches. Is the Pod deleted?</summary>
+
+No. It keeps running on its own, and the ReplicaSet creates a new Pod in its place.
+</details>
+
+## Remember this
+
+- **Labels** describe objects. **Selectors** find them.
+- Service selector = labels in the **Pod template**, not the labels of the Deployment.
+- A comma means **and**.
+- Service not working? Check `Endpoints` first.
+
+## Read more
+
+- [Labels and selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
+- [Recommended labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/)
+- [Rolling update failure](../production-issues/rolling-update-failure.md)
