@@ -1,0 +1,34 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 685' width='1200' height='685' role='img' aria-label='Diagram: the phases Pending, Running, Succeeded and Failed, each with the words that kubectl shows in the STATUS column'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='685' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Phase and STATUS are not the same</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>Five phases exist. kubectl shows many more words</text>
+<text x='40' y='150' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='start' fill='#a9b4c2'>PHASE</text>
+<text x='40' y='308' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='start' fill='#a9b4c2'>WORDS YOU CAN SEE IN THE STATUS COLUMN</text>
+<rect x='40' y='165' width='265' height='96' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='172' y='206' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='27' font-weight='800' text-anchor='middle' fill='#ffb454'>Pending</text>
+<text x='172' y='240' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>not started yet</text>
+<rect x='40' y='325' width='265' height='230' rx='16' fill='#10151d' stroke='#ffb454' stroke-width='2' />
+<text x='172' y='364' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Pending</text>
+<text x='172' y='406' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>ContainerCreating</text>
+<text x='172' y='448' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Init:0/1</text>
+<text x='172' y='490' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>ErrImagePull</text>
+<text x='172' y='532' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>ImagePullBackOff</text>
+<rect x='325' y='165' width='265' height='96' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='457' y='206' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='27' font-weight='800' text-anchor='middle' fill='#51cf66'>Running</text>
+<text x='457' y='240' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>on a node, and started</text>
+<rect x='325' y='325' width='265' height='230' rx='16' fill='#10151d' stroke='#51cf66' stroke-width='2' />
+<text x='457' y='364' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Running</text>
+<text x='457' y='406' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>CrashLoopBackOff</text>
+<rect x='610' y='165' width='265' height='96' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='742' y='206' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='27' font-weight='800' text-anchor='middle' fill='#74a7ff'>Succeeded</text>
+<text x='742' y='240' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>finished, all OK</text>
+<rect x='610' y='325' width='265' height='230' rx='16' fill='#10151d' stroke='#74a7ff' stroke-width='2' />
+<text x='742' y='364' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Completed</text>
+<rect x='895' y='165' width='265' height='96' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='1027' y='206' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='27' font-weight='800' text-anchor='middle' fill='#ff6b6b'>Failed</text>
+<text x='1027' y='240' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>finished, with an error</text>
+<rect x='895' y='325' width='265' height='230' rx='16' fill='#10151d' stroke='#ff6b6b' stroke-width='2' />
+<text x='1027' y='364' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Error</text>
+<text x='1027' y='406' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>OOMKilled</text>
+<text x='1027' y='448' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>Evicted</text>
+<rect x='40' y='580' width='1120' height='76' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='600' y='611' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='600' text-anchor='middle' fill='#e6edf3'>Unknown is the fifth phase, but Kubernetes no longer sets it.</text>
+<text x='600' y='640' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='600' text-anchor='middle' fill='#e6edf3'>Terminating isn&#x27;t a phase. It means that the Pod is being deleted.</text></svg>

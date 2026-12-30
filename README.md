@@ -20,6 +20,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
+| [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
 | [Labels and selectors](kubernetes/concepts/labels-and-selectors.md) | Concept | Beginner | How Services and Deployments find their Pods, and what goes wrong when a label doesn't match |
 | [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
 | [CrashLoopBackOff](kubernetes/production-issues/crashloopbackoff.md) | Production issue | Beginner | Why a container keeps restarting, told as typing the wrong PIN again and again |
@@ -32,6 +33,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
 | [Startup, liveness and readiness probes](openshift/concepts/health-probes.md) | Concept | Beginner | How OpenShift checks an app's health, and when it restarts it or only stops traffic |
+| [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [OpenShift 4 vs 5](openshift/concepts/openshift-4-vs-5.md) | Concept | Beginner | What's new in OpenShift 5, how it differs from 4, and how to update |
 | [OpenShift security and RHACS](openshift/design/openshift-and-rhacs-security.md) | Design | Beginner | What OpenShift protects by itself, and what RHACS adds from build to running |
