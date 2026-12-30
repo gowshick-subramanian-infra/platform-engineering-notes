@@ -23,7 +23,7 @@ Kubernetes runs your app on a **group of computers**. You say "keep three copies
 | **Service** | One fixed name and address for a group of Pods |
 | **Namespace** | A folder that keeps one team's or app's things together |
 
-Looking for another word? The [glossary](glossary.md) explains many more.
+Looking for another word? See the [Kubernetes words](kubernetes/glossary.md) and the [OpenShift words](openshift/glossary.md).
 
 ## How to read YAML
 

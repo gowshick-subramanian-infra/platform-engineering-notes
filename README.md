@@ -14,12 +14,13 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 
 **New to Kubernetes? [Start here](start-here.md).** It explains the basic words, how to read YAML, and where to practise.
 
-**Don't know a word? [Look it up in the glossary](glossary.md).** It explains the important Kubernetes and OpenShift words in simple sentences, and marks the ones to learn first.
+**Don't know a word? Look it up:** [Kubernetes words](kubernetes/glossary.md) or [OpenShift words](openshift/glossary.md). Both explain the important words in simple sentences, and mark the ones to learn first.
 
 ## Kubernetes
 
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
+| [Kubernetes words](kubernetes/glossary.md) | Glossary | Beginner | The important words in simple sentences, with a moving map and picture cards |
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
@@ -37,6 +38,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
+| [OpenShift words](openshift/glossary.md) | Glossary | Beginner | Route, Operator, SCC and more: what OpenShift adds, and what it's called in Kubernetes |
 | [Startup, liveness and readiness probes](openshift/concepts/health-probes.md) | Concept | Beginner | How OpenShift checks an app's health, and when it restarts it or only stops traffic |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
 | [What happens when you delete a Pod?](kubernetes/concepts/what-happens-when-you-delete-a-pod.md) | Concept | Beginner | Why a deleted Pod comes back, which ones don't, and how to remove an app for good |
