@@ -2,9 +2,13 @@
 
 `Kubernetes` · `Production issue` · `Beginner`
 
-A Pod that stays `Pending` hasn't failed. It's waiting, because Kubernetes can't find a node that fits it. This page shows how to find out why, and how to fix it.
+Have you ever stood on a platform while full trains went past? You haven't done anything wrong. There's just no seat for you yet.
 
-![A new Pod that needs 2 CPU is refused by three nodes: one is full, one doesn't have enough room, and one has room but is reserved. Below, a table matches event messages to their meaning and fix](../../images/pod-stuck-in-pending.png)
+A Pod in `Pending` is in the same position. It hasn't failed. It's waiting for a place to run. This page shows how to find out why, and how to fix it.
+
+![Animated: a passenger who needs two seats tries three trains. One is full, one has half a seat and one is reserved. The passenger waits, a new train arrives, and the passenger gets in](../../images/pending-trains-animated.svg)
+
+*The picture moves by itself. Read the line at the bottom, and watch the label at the top right. It starts again after 32 seconds.*
 
 > The shop in this story is made up, but the problem is a common one. The error messages come from a test cluster set up with the same numbers.
 
@@ -22,8 +26,6 @@ If Kubernetes itself is new to you, read [Start here](../../start-here.md) first
 | **Toleration** | A pass that lets a Pod ignore a certain taint |
 
 ## Think of a train
-
-![A passenger waits on the platform: train A is full, train B has half a seat left, and train C has free seats marked reserved](../../images/pending-trains.png)
 
 A passenger with luggage needs two seats. Train A is full. Train B has half a seat left. Train C has plenty of room, but it's reserved for someone else. So the passenger waits on the platform.
 
@@ -88,6 +90,10 @@ cpu       7500m (93%)  0 (0%)
 A node can be 20% busy and still be full, because its Pods have reserved the rest. It's like seats that are booked but empty: you still can't sit there.
 
 ## Match the message to the fix
+
+![A new Pod that needs 2 CPU is refused by three nodes: one is full, one doesn't have enough room, and one has room but is reserved. Below, a table matches event messages to their meaning and fix](../../images/pod-stuck-in-pending.png)
+
+The same information as text, so you can copy it:
 
 | The event says | It means | What to do |
 |---|---|---|
