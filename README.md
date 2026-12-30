@@ -20,6 +20,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
+| [Labels and selectors](kubernetes/concepts/labels-and-selectors.md) | Concept | Beginner | How Services and Deployments find their Pods, and what goes wrong when a label doesn't match |
 | [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
 | [CrashLoopBackOff](kubernetes/production-issues/crashloopbackoff.md) | Production issue | Beginner | Why a container keeps restarting, told as typing the wrong PIN again and again |
 | [ErrImagePull and ImagePullBackOff](kubernetes/production-issues/errimagepull.md) | Production issue | Beginner | Why a node can't download an image: wrong name, missing login or no network |

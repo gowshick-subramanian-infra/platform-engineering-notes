@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 585' width='1200' height='585' role='img' aria-label='Diagram: Services, Deployments, NetworkPolicies, PodDisruptionBudgets, scheduling and kubectl all use labels. An HPA points to a Deployment by name'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='585' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Who uses labels?</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>The same idea in six places</text>
+<rect x='40' y='140' width='360' height='150' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='220' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#51cf66'>Service</text>
+<text x='220' y='222' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>selector</text>
+<text x='220' y='260' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which Pods get traffic?</text>
+<rect x='420' y='140' width='360' height='150' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='600' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ffb454'>Deployment</text>
+<text x='600' y='222' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>selector.matchLabels</text>
+<text x='600' y='260' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which Pods are mine?</text>
+<rect x='800' y='140' width='360' height='150' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='980' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ff6b6b'>NetworkPolicy</text>
+<text x='980' y='222' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>podSelector</text>
+<text x='980' y='260' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which Pods does the rule protect?</text>
+<rect x='40' y='310' width='360' height='150' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='220' y='352' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#74a7ff'>PodDisruptionBudget</text>
+<text x='220' y='392' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>selector.matchLabels</text>
+<text x='220' y='430' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which Pods must stay up?</text>
+<rect x='420' y='310' width='360' height='150' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='600' y='352' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ffb454'>Scheduling</text>
+<text x='600' y='392' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>nodeSelector, nodeAffinity</text>
+<text x='600' y='430' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which nodes may run this Pod?</text>
+<rect x='800' y='310' width='360' height='150' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='980' y='352' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#51cf66'>You, with kubectl</text>
+<text x='980' y='392' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='middle' fill='#e6edf3'>-l app=web</text>
+<text x='980' y='430' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Which objects do I want to see?</text>
+<rect x='40' y='485' width='1120' height='70' rx='16' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='600' y='528' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='600' text-anchor='middle' fill='#e6edf3'>An autoscaler (HPA) is different: it points to a Deployment by name, not by label.</text></svg>
