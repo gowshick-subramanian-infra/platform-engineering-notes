@@ -21,6 +21,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
+| [What happens when you delete a Pod?](kubernetes/concepts/what-happens-when-you-delete-a-pod.md) | Concept | Beginner | Why a deleted Pod comes back, which ones don't, and how to remove an app for good |
 | [Labels and selectors](kubernetes/concepts/labels-and-selectors.md) | Concept | Beginner | How Services and Deployments find their Pods, and what goes wrong when a label doesn't match |
 | [Read Pod logs](kubernetes/how-to/read-pod-logs.md) | How-to | Beginner | Which log command to use, why a log is missing, and how to find the error after a crash |
 | [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
@@ -36,6 +37,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [Startup, liveness and readiness probes](openshift/concepts/health-probes.md) | Concept | Beginner | How OpenShift checks an app's health, and when it restarts it or only stops traffic |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
+| [What happens when you delete a Pod?](kubernetes/concepts/what-happens-when-you-delete-a-pod.md) | Concept | Beginner | Why a deleted Pod comes back, which ones don't, and how to remove an app for good |
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [OpenShift 4 vs 5](openshift/concepts/openshift-4-vs-5.md) | Concept | Beginner | What's new in OpenShift 5, how it differs from 4, and how to update |
 | [OpenShift security and RHACS](openshift/design/openshift-and-rhacs-security.md) | Design | Beginner | What OpenShift protects by itself, and what RHACS adds from build to running |

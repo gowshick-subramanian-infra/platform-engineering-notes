@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 530' width='1200' height='530' role='img' aria-label='Diagram: Deployment, StatefulSet, DaemonSet and Job replace a deleted Pod in different ways. A Pod by itself is not replaced'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='530' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Who brings the Pod back?</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>The same delete command, five different results</text>
+<rect x='40' y='140' width='360' height='170' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='220' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#51cf66'>Deployment</text>
+<text x='220' y='220' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>new Pod, new name</text>
+<text x='220' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>web-4 replaces web-2</text>
+<text x='220' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='600' text-anchor='middle' fill='#e6edf3'>starts at once</text>
+<rect x='420' y='140' width='360' height='170' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='600' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#74a7ff'>StatefulSet</text>
+<text x='600' y='220' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>same name, same storage</text>
+<text x='600' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>db-0 is db-0 again</text>
+<text x='600' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='600' text-anchor='middle' fill='#e6edf3'>after the old Pod is gone</text>
+<rect x='800' y='140' width='360' height='170' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='980' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#ffb454'>DaemonSet</text>
+<text x='980' y='220' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>new Pod, same node</text>
+<text x='980' y='252' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>one Pod on each node</text>
+<text x='980' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='600' text-anchor='middle' fill='#e6edf3'>after the old Pod is gone</text>
+<rect x='230' y='330' width='360' height='170' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='410' y='372' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#74a7ff'>Job</text>
+<text x='410' y='410' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>new Pod, starts again</text>
+<text x='410' y='442' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>if the task isn&#x27;t done</text>
+<text x='410' y='476' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='600' text-anchor='middle' fill='#e6edf3'>after a short wait</text>
+<rect x='610' y='330' width='360' height='170' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='790' y='372' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#ff6b6b'>Pod by itself</text>
+<text x='790' y='410' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>nothing</text>
+<text x='790' y='442' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>the Pod is gone</text>
+<text x='790' y='476' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='600' text-anchor='middle' fill='#e6edf3'>nobody replaces it</text></svg>
