@@ -16,11 +16,9 @@ Kubernetes has a lot of special words. This page explains them in one or two sim
 
 ## The 20 most important words
 
-The same words as a fixed picture, to save or print:
-
 ![Drawing: 20 cards, each with a picture, a Kubernetes word and its meaning, coloured by where it belongs: control plane, node, your app, cluster and network, or outside the cluster](images/glossary-cards.svg)
 
-And with an example for each. The numbers are the same in all three places.
+The numbers in the table are the same as in the pictures.
 
 | # | Word | In simple words | Example |
 |---|---|---|---|
