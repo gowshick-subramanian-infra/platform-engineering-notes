@@ -1,0 +1,72 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 645' width='1200' height='645' role='img' aria-label='Diagram: Recreate, rolling update, blue-green and canary compared by how they replace Pods, whether there is a break, and what they are good for'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='645' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Four ways to release a new version</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>Blue: version 1.  Green: version 2</text>
+<rect x='40' y='140' width='265' height='440' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='172' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ffb454'>Recreate</text>
+<rect x='60' y='205' width='34' height='34' rx='7' fill='#74a7ff'/><text x='77' y='229' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='96' y='205' width='34' height='34' rx='7' fill='#74a7ff'/><text x='113' y='229' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='132' y='205' width='34' height='34' rx='7' fill='#74a7ff'/><text x='149' y='229' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='178' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='195' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='214' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='231' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='250' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='267' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<text x='230' y='229' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='700' text-anchor='middle' fill='#ff6b6b'>stop</text>
+<text x='114' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='700' text-anchor='middle' fill='#51cf66'>start</text>
+<text x='62' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>Stop all old Pods,</text>
+<text x='62' y='377' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>then start the new ones</text>
+<text x='62' y='409' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'></text>
+<text x='62' y='441' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Break: yes</text>
+<text x='62' y='473' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Extra Pods: none</text>
+<text x='62' y='505' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Good for: dev, or apps</text>
+<text x='62' y='537' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>that can&#x27;t run twice</text>
+<rect x='325' y='140' width='265' height='440' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='457' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#74a7ff'>Rolling update</text>
+<rect x='404' y='200' width='34' height='34' rx='7' fill='#74a7ff'/><text x='421' y='224' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='442' y='200' width='34' height='34' rx='7' fill='#74a7ff'/><text x='459' y='224' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='480' y='200' width='34' height='34' rx='7' fill='#74a7ff'/><text x='497' y='224' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='404' y='238' width='34' height='34' rx='7' fill='#74a7ff'/><text x='421' y='262' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='442' y='238' width='34' height='34' rx='7' fill='#74a7ff'/><text x='459' y='262' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='480' y='238' width='34' height='34' rx='7' fill='#51cf66'/><text x='497' y='262' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='404' y='276' width='34' height='34' rx='7' fill='#51cf66'/><text x='421' y='300' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='442' y='276' width='34' height='34' rx='7' fill='#51cf66'/><text x='459' y='300' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='480' y='276' width='34' height='34' rx='7' fill='#51cf66'/><text x='497' y='300' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<text x='347' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>Replace the Pods</text>
+<text x='347' y='377' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>a few at a time</text>
+<text x='347' y='409' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'></text>
+<text x='347' y='441' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Break: none, if set well</text>
+<text x='347' y='473' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Extra Pods: a few</text>
+<text x='347' y='505' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Good for: most apps</text>
+<text x='347' y='537' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'></text>
+<rect x='610' y='140' width='265' height='440' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='742' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#51cf66'>Blue-green</text>
+<rect x='622' y='265' width='34' height='34' rx='7' fill='#74a7ff'/><text x='639' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='757' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='774' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='658' y='265' width='34' height='34' rx='7' fill='#74a7ff'/><text x='675' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='793' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='810' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='694' y='265' width='34' height='34' rx='7' fill='#74a7ff'/><text x='711' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='829' y='265' width='34' height='34' rx='7' fill='#51cf66'/><text x='846' y='289' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<rect x='692' y='200' width='100' height='34' rx='8' fill='#05080d' stroke='#e6edf3' stroke-width='2' />
+<text x='742' y='223' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#e6edf3'>Service</text>
+<path d='M760 236L796 256' stroke='#51cf66' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#g)' />
+<path d='M724 236L692 258' stroke='#a9b4c2' stroke-width='4' stroke-dasharray='6 6'/>
+<text x='632' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>Run both, then switch</text>
+<text x='632' y='377' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>all traffic at once</text>
+<text x='632' y='409' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'></text>
+<text x='632' y='441' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Break: almost none</text>
+<text x='632' y='473' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Extra Pods: double</text>
+<text x='632' y='505' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Good for: fast switch</text>
+<text x='632' y='537' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>and fast way back</text>
+<rect x='895' y='140' width='265' height='440' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='1027' y='182' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ff6b6b'>Canary</text>
+<rect x='919' y='232' width='34' height='34' rx='7' fill='#74a7ff'/><text x='936' y='256' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='957' y='232' width='34' height='34' rx='7' fill='#74a7ff'/><text x='974' y='256' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='995' y='232' width='34' height='34' rx='7' fill='#74a7ff'/><text x='1012' y='256' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v1</text>
+<rect x='1091' y='232' width='34' height='34' rx='7' fill='#51cf66'/><text x='1108' y='256' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='#0d1117'>v2</text>
+<text x='974' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='700' text-anchor='middle' fill='#74a7ff'>95% of users</text>
+<text x='1108' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17' font-weight='700' text-anchor='middle' fill='#51cf66'>5%</text>
+<text x='917' y='345' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>Send a few users to the</text>
+<text x='917' y='377' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='600' text-anchor='start' fill='#e6edf3'>new version first</text>
+<text x='917' y='409' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'></text>
+<text x='917' y='441' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Break: none</text>
+<text x='917' y='473' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Extra Pods: a few</text>
+<text x='917' y='505' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Good for: risky changes</text>
+<text x='917' y='537' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='17.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>and large systems</text>
+<text x='600' y='618' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Kubernetes has Recreate and Rolling update built in. For the other two you need more setup or an extra tool.</text></svg>

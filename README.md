@@ -24,6 +24,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [CrashLoopBackOff](kubernetes/production-issues/crashloopbackoff.md) | Production issue | Beginner | Why a container keeps restarting, told as typing the wrong PIN again and again |
 | [ErrImagePull and ImagePullBackOff](kubernetes/production-issues/errimagepull.md) | Production issue | Beginner | Why a node can't download an image: wrong name, missing login or no network |
 | [HTTP 503 and 502](kubernetes/production-issues/http-503-and-502.md) | Production issue | Beginner | Why users get an error while the Pods are Running, and how to find the broken part |
+| [Rolling update failure](kubernetes/production-issues/rolling-update-failure.md) | Production issue | Beginner | How a release can take an app down, how to go back, and four ways to release safely |
 
 ## OpenShift
 
