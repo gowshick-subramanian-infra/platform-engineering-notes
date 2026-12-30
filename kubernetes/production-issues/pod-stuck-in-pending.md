@@ -92,12 +92,76 @@ A node can be 20% busy and still be full, because its Pods have reserved the res
 | The event says | It means | What to do |
 |---|---|---|
 | `Insufficient cpu` or `Insufficient memory` | No node has enough left | Lower the request if it's too high, or add a node |
-| `untolerated taint(s)` | The node is reserved | Use another node, or add a toleration if you're allowed |
+| `untolerated taint(s)` | The node is reserved, **or it isn't healthy** | Check `kubectl get nodes` first, then see reasons 3 and 5 below |
 | `didn't match Pod's node affinity/selector` | No node has the label the Pod asks for | Fix the selector or the node's label |
 | `persistentvolumeclaim ... not found` or `unbound` | The disk isn't ready | Check `kubectl get pvc -n prod`, and the StorageClass (the kind of disk it asks for) |
 | `were unschedulable` | The node is closed for maintenance | Finish the work, then `kubectl uncordon <node>` |
 
 One message can list several reasons. You only need **one** node to fit, so fix the easiest one.
+
+## The commands for each reason
+
+Start from what the event says, then run the commands for that reason.
+
+### 1. Not enough CPU or memory
+
+```bash
+kubectl get pod <pod> -n prod -o jsonpath='{.spec.containers[*].resources.requests}'    # what it asks for
+kubectl describe nodes | grep -A 8 "Allocated resources"                                # what's reserved on each node
+```
+
+Only **requests** matter here. Changing the limits won't help the Pod find a node.
+
+### 2. The node label doesn't match
+
+```bash
+kubectl get pod <pod> -n prod -o jsonpath='{.spec.nodeSelector}{"\n"}{.spec.affinity}'    # what it wants
+kubectl get nodes --show-labels                                                          # what the nodes have
+kubectl label node <node> disk=ssd                                                       # add a missing label
+```
+
+Look for small differences, such as `disk=SSD` and `disk=ssd`. Capital letters count.
+
+### 3. The node is reserved with a taint
+
+```bash
+kubectl get nodes -o custom-columns='NAME:.metadata.name,TAINTS:.spec.taints[*].key'
+kubectl get pod <pod> -n prod -o jsonpath='{.spec.tolerations}'
+```
+
+Every Pod has two tolerations that Kubernetes adds by itself, `not-ready` and `unreachable`. You can ignore them.
+
+### 4. The disk isn't ready
+
+```bash
+kubectl get pvc -n prod
+kubectl describe pvc <pvc> -n prod      # the real reason is here
+kubectl get storageclass
+```
+
+The Pod's event only says `unbound immediate PersistentVolumeClaims`. The claim's own event tells you why, for example `storageclass "fast" not found`.
+
+### 5. The node is closed or not healthy
+
+```bash
+kubectl get nodes                       # NotReady, or SchedulingDisabled?
+kubectl describe node <node>            # read Conditions and Taints
+kubectl uncordon <node>                 # only if it was closed for maintenance that's finished
+```
+
+**This one is easy to misread.** Kubernetes puts a taint on a `NotReady` node, so the event says `untolerated taint(s)`, not "not ready". Don't add a toleration. Fix the node, starting with its kubelet, network and disk space.
+
+### 6. A quota is used up
+
+This looks similar, but nothing is `Pending`. The Pod is never created, so there's no Pod to describe.
+
+```bash
+kubectl describe replicaset -n prod -l app=checkout    # look for "exceeded quota"
+kubectl describe resourcequota -n prod                 # Used and Hard
+kubectl describe limitrange -n prod                    # default and maximum sizes
+```
+
+Delete what you don't need, or ask the administrator for a bigger quota.
 
 ## Fix it
 
