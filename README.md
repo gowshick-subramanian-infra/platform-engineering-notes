@@ -38,6 +38,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [Types of servers](infrastructure-basics/types-of-servers.md) | Concept | Beginner | What DNS, load balancers, databases and other servers do when you send money |
 | [Three-tier architecture](infrastructure-basics/three-tier-architecture.md) | Design | Beginner | Web, application and database tiers, on-premises, in AWS and in a hybrid setup |
+| [Computing architectures for AI and GPU](infrastructure-basics/cpu-and-gpu-architectures.md) | Concept | Beginner | x86, Arm and NVIDIA GPUs at a glance, with a small LLM example |
 
 ## How the pages are sorted
 

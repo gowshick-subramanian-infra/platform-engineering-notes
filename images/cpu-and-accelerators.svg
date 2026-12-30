@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 625' width='1200' height='625' role='img' aria-label='Diagram: CPU types x86_64, Arm, IBM POWER and RISC-V with their Kubernetes names, and accelerators from NVIDIA and others with their memory'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='625' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Two different choices: CPU and accelerator</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>Every server has a CPU. Some also have a GPU or another accelerator</text>
+<rect x='40' y='140' width='545' height='420' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='312' y='184' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='30' font-weight='800' text-anchor='middle' fill='#74a7ff'>1. CPU type</text>
+<text x='312' y='214' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='400' text-anchor='middle' fill='#a9b4c2'>runs the operating system and all programs</text>
+<rect x='64' y='240' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='84' y='268' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>x86_64</text>
+<text x='84' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>Intel Xeon, AMD EPYC</text>
+<text x='541' y='279' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='end' fill='#ffb454'>amd64</text>
+<rect x='64' y='316' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='84' y='344' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>Arm</text>
+<text x='84' y='368' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>AWS Graviton, Ampere, NVIDIA Grace</text>
+<text x='541' y='355' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='end' fill='#ffb454'>arm64</text>
+<rect x='64' y='392' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='84' y='420' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>IBM POWER</text>
+<text x='84' y='444' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>large enterprise systems</text>
+<text x='541' y='431' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='end' fill='#ffb454'>ppc64le</text>
+<rect x='64' y='468' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='84' y='496' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>RISC-V</text>
+<text x='84' y='520' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>open standard, still early in servers</text>
+<text x='541' y='507' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='19' font-weight='700' text-anchor='end' fill='#ffb454'>riscv64</text>
+<rect x='615' y='140' width='545' height='420' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='887' y='184' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='30' font-weight='800' text-anchor='middle' fill='#51cf66'>2. Accelerator (optional)</text>
+<text x='887' y='214' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='400' text-anchor='middle' fill='#a9b4c2'>does many calculations at the same time</text>
+<rect x='639' y='240' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='659' y='268' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>NVIDIA Hopper</text>
+<text x='659' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>H100, H200</text>
+<text x='1116' y='279' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='end' fill='#ffb454'>80, 141 GB</text>
+<rect x='639' y='316' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='659' y='344' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>NVIDIA Blackwell</text>
+<text x='659' y='368' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>B200, B300</text>
+<text x='1116' y='355' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='end' fill='#ffb454'>up to 192, 288 GB</text>
+<rect x='639' y='392' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='659' y='420' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>NVIDIA Rubin</text>
+<text x='659' y='444' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>newest, limited supply</text>
+<text x='1116' y='431' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='end' fill='#ffb454'>288 GB</text>
+<rect x='639' y='468' width='497' height='64' rx='12' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='659' y='496' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='800' text-anchor='start' fill='#e6edf3'>Not NVIDIA</text>
+<text x='659' y='520' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16.5' font-weight='400' text-anchor='start' fill='#a9b4c2'>AMD Instinct, Google TPU, AWS Trainium</text>
+<text x='600' y='598' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Orange: the name that Kubernetes uses for the CPU type, and the memory of one GPU. December 2026.</text></svg>
