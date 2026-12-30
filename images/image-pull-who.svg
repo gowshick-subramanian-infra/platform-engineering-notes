@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630' width='1200' height='630' role='img' aria-label='Diagram: the Pod names the image, the node downloads it from the registry. A test on a laptop uses a different login and network from the node'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='630' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Who downloads the image?</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>The node does. So test from the node, not only from your laptop</text>
+<rect x='40' y='155' width='250' height='120' rx='16' fill='#161d28' stroke='#3b475a' stroke-width='3' />
+<text x='165.0' y='191' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='23' font-weight='800' text-anchor='middle' fill='#e6edf3'>Pod</text>
+<text x='165.0' y='221' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>only says which</text>
+<text x='165.0' y='247' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>image it needs</text>
+<rect x='410' y='155' width='380' height='120' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='600.0' y='191' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='23' font-weight='800' text-anchor='middle' fill='#e6edf3'>Node</text>
+<text x='600.0' y='221' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>kubelet asks, and the container</text>
+<text x='600.0' y='247' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>runtime downloads the image</text>
+<rect x='910' y='155' width='250' height='120' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='1035.0' y='191' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='23' font-weight='800' text-anchor='middle' fill='#e6edf3'>Registry</text>
+<text x='1035.0' y='221' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>checks the login,</text>
+<text x='1035.0' y='247' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>sends the image</text>
+<path d='M292 215H398' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<path d='M792 200H898' stroke='#a9b4c2' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#a)' />
+<path d='M908 235H802' stroke='#51cf66' stroke-width='5' fill='none' stroke-linejoin='round' marker-end='url(#g)' />
+<rect x='40' y='310' width='545' height='250' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='312' y='350' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#e6edf3'>Test on your laptop</text>
+<rect x='615' y='310' width='545' height='250' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='887' y='350' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='800' text-anchor='middle' fill='#e6edf3'>Test on the node</text>
+<text x='70' y='396' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='21' font-weight='700' text-anchor='start' fill='#74a7ff'>docker pull &lt;image&gt;</text>
+<text x='70' y='436' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Uses YOUR login</text>
+<text x='70' y='476' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Uses YOUR network and DNS</text>
+<text x='70' y='516' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Proves that the image exists</text>
+<text x='645' y='396' font-family='JetBrains Mono,DejaVu Sans Mono,Consolas,monospace' font-size='21' font-weight='700' text-anchor='start' fill='#74a7ff'>sudo crictl pull &lt;image&gt;</text>
+<text x='645' y='436' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Uses the node&#x27;s network and DNS</text>
+<text x='645' y='476' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Uses the node&#x27;s certificates</text>
+<text x='645' y='516' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='21' font-weight='400' text-anchor='start' fill='#e6edf3'>Doesn&#x27;t use the Pod&#x27;s pull secret</text>
+<text x='600' y='598' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='400' text-anchor='middle' fill='#a9b4c2'>It works on your laptop but not in the cluster? Look at the login first, then at the node&#x27;s network.</text></svg>
