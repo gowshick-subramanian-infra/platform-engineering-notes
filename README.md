@@ -14,6 +14,8 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 
 **New to Kubernetes? [Start here](start-here.md).** It explains the basic words, how to read YAML, and where to practise.
 
+**Don't know a word? [Look it up in the glossary](glossary.md).** It explains the important Kubernetes and OpenShift words in simple sentences, and marks the ones to learn first.
+
 ## Kubernetes
 
 | Topic | Type | Level | What you'll learn |
