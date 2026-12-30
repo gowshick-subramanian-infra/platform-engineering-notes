@@ -22,6 +22,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |
 | [Labels and selectors](kubernetes/concepts/labels-and-selectors.md) | Concept | Beginner | How Services and Deployments find their Pods, and what goes wrong when a label doesn't match |
+| [Read Pod logs](kubernetes/how-to/read-pod-logs.md) | How-to | Beginner | Which log command to use, why a log is missing, and how to find the error after a crash |
 | [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
 | [CrashLoopBackOff](kubernetes/production-issues/crashloopbackoff.md) | Production issue | Beginner | Why a container keeps restarting, told as typing the wrong PIN again and again |
 | [ErrImagePull and ImagePullBackOff](kubernetes/production-issues/errimagepull.md) | Production issue | Beginner | Why a node can't download an image: wrong name, missing login or no network |
@@ -38,6 +39,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [OpenShift 4 vs 5](openshift/concepts/openshift-4-vs-5.md) | Concept | Beginner | What's new in OpenShift 5, how it differs from 4, and how to update |
 | [OpenShift security and RHACS](openshift/design/openshift-and-rhacs-security.md) | Design | Beginner | What OpenShift protects by itself, and what RHACS adds from build to running |
+| [Read Pod logs](kubernetes/how-to/read-pod-logs.md) | How-to | Beginner | Which log command to use, why a log is missing, and how to find the error after a crash |
 | [Pod stuck in Pending](openshift/production-issues/pod-stuck-in-pending.md) | Production issue | Some experience | Upgrades, infra nodes, project selectors, and adding workers |
 | [CPU and memory problems](kubernetes/production-issues/high-cpu-and-memory.md) | Production issue | Beginner | Why an app is slow or OOMKilled, how to find the cause, and how to set requests and limits |
 
