@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 745' width='1200' height='745' role='img' aria-label='Table: Kubernetes and OpenShift compared by platform, installation, web console, security, networking, CI/CD, monitoring, registry, node system and support'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='745' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>Kubernetes and OpenShift</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>OpenShift is Kubernetes, plus tools that are ready to use</text>
+<rect x='270' y='138' width='430' height='54' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='485.0' y='173' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#74a7ff'>Kubernetes</text>
+<rect x='715' y='138' width='445' height='54' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='937.5' y='173' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ff6b6b'>Red Hat OpenShift</text>
+<rect x='40' y='204' width='1120' height='46' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='234' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Platform</text>
+<text x='485' y='234' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>open source, from the CNCF</text>
+<text x='937' y='234' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>enterprise platform from Red Hat</text>
+<rect x='40' y='256' width='1120' height='46' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Installation</text>
+<text x='485' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>kubeadm, or managed (EKS, AKS, GKE)</text>
+<text x='937' y='286' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>Assisted, IPI, UPI, agent-based</text>
+<rect x='40' y='308' width='1120' height='46' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='338' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Web console</text>
+<text x='485' y='338' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>optional, such as Headlamp</text>
+<text x='937' y='338' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>built in</text>
+<rect x='40' y='360' width='1120' height='46' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='390' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Security</text>
+<text x='485' y='390' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>you set the policies</text>
+<text x='937' y='390' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>stricter from the start (SCC)</text>
+<rect x='40' y='412' width='1120' height='46' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='442' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Networking</text>
+<text x='485' y='442' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>you choose: Calico, Cilium ...</text>
+<text x='937' y='442' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>OVN-Kubernetes by default</text>
+<rect x='40' y='464' width='1120' height='46' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='494' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>CI/CD</text>
+<text x='485' y='494' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>you add: Jenkins, Argo CD ...</text>
+<text x='937' y='494' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>add-ons: Pipelines and GitOps</text>
+<rect x='40' y='516' width='1120' height='46' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='546' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Monitoring</text>
+<text x='485' y='546' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>you add: Prometheus, Grafana</text>
+<text x='937' y='546' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>Prometheus and Alertmanager built in</text>
+<rect x='40' y='568' width='1120' height='46' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='598' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Image registry</text>
+<text x='485' y='598' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>you add: Harbor, cloud registry</text>
+<text x='937' y='598' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>internal registry included</text>
+<rect x='40' y='620' width='1120' height='46' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Node system</text>
+<text x='485' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>any supported Linux</text>
+<text x='937' y='650' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>RHCOS, updated by the cluster</text>
+<rect x='40' y='672' width='1120' height='46' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='19' font-weight='700' text-anchor='start' fill='#e6edf3'>Support</text>
+<text x='485' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='400' text-anchor='middle' fill='#a9b4c2'>community, or your vendor</text>
+<text x='937' y='702' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='600' text-anchor='middle' fill='#e6edf3'>Red Hat subscription</text></svg>
