@@ -20,6 +20,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 |---|---|---|---|
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
 | [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
+| [CrashLoopBackOff](kubernetes/production-issues/crashloopbackoff.md) | Production issue | Beginner | Why a container keeps restarting, told as typing the wrong PIN again and again |
 
 ## OpenShift
 
