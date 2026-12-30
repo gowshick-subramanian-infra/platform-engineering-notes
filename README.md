@@ -2,17 +2,22 @@
 
 Kubernetes and OpenShift explained in plain words, with pictures and hands-on examples.
 
-Each page covers one topic. It starts with a picture, explains the words you need, and ends with something to try. You don't need any experience to begin.
+Each page covers one topic. It starts with a picture, explains the words you need, and ends with something to try.
+
+**New to Kubernetes? [Start here](start-here.md).** It explains the basic words, how to read YAML, and where to practise.
 
 ## Kubernetes
 
-| Topic | Type | What you'll learn |
-|---|---|---|
-| [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | How a Deployment becomes running Pods, told as a food delivery order |
+| Topic | Type | Level | What you'll learn |
+|---|---|---|---|
+| [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
+| [Pod stuck in Pending](kubernetes/production-issues/pod-stuck-in-pending.md) | Production issue | Beginner | Why a Pod can't find a node, told as a search for train seats |
 
 ## OpenShift
 
-The first pages are on the way.
+| Topic | Type | Level | What you'll learn |
+|---|---|---|---|
+| [Pod stuck in Pending](openshift/production-issues/pod-stuck-in-pending.md) | Production issue | Some experience | Upgrades, infra nodes, project selectors, and adding workers |
 
 ## How the pages are sorted
 

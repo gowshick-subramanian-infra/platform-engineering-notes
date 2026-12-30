@@ -1,6 +1,6 @@
 # What happens after `kubectl apply`? A food delivery story
 
-`Kubernetes` · `Concept` · `Beginner friendly`
+`Kubernetes` · `Concept` · `Beginner`
 
 You ask Kubernetes for three copies of an app, and a few seconds later they're running. This page explains what happens in between, using something you already know: ordering food.
 
@@ -19,7 +19,7 @@ You ask Kubernetes for three copies of an app, and a few seconds later they're r
 
 ## The order
 
-This is what you hand over. Save it as `nginx.yaml`:
+This is what you hand over. Save it as `nginx.yaml`. New to this format? See [how to read YAML](../../start-here.md#how-to-read-yaml).
 
 ```yaml
 apiVersion: apps/v1
