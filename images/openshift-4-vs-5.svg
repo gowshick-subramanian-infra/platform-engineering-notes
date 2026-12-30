@@ -1,0 +1,39 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 710' width='1200' height='710' role='img' aria-label='Table: OpenShift 4.22 and 5.0 compared by Kubernetes version, node system, support, container runtime, major release plan, AI help and post-quantum TLS'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='710' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>OpenShift 4 and OpenShift 5</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>4.22 is the last release before 5.0</text>
+<rect x='330' y='138' width='410' height='54' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='535.0' y='173' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#74a7ff'>OpenShift 4.22</text>
+<rect x='755' y='138' width='405' height='54' rx='16' fill='#161d28' stroke='#ff6b6b' stroke-width='3' />
+<text x='957.5' y='173' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='25' font-weight='800' text-anchor='middle' fill='#ff6b6b'>OpenShift 5.0</text>
+<rect x='40' y='204' width='1120' height='50' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='236' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Kubernetes</text>
+<text x='535' y='236' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>1.35</text>
+<text x='957' y='236' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>1.36</text>
+<rect x='40' y='260' width='1120' height='50' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Node system, new clusters</text>
+<text x='535' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>RHCOS 9</text>
+<text x='957' y='292' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>RHCOS 10.2</text>
+<rect x='40' y='316' width='1120' height='50' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='348' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Standard support</text>
+<text x='535' y='348' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>18 months</text>
+<text x='957' y='348' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>24 months</text>
+<rect x='40' y='372' width='1120' height='50' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='404' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Longer support</text>
+<text x='535' y='404' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>EUS, even releases</text>
+<text x='957' y='404' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>ELC, from 5.2, up to 5 years</text>
+<rect x='40' y='428' width='1120' height='50' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='460' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Container runtime</text>
+<text x='535' y='460' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>crun, runC deprecated</text>
+<text x='957' y='460' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>crun, runC still deprecated</text>
+<rect x='40' y='484' width='1120' height='50' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='516' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>New major version</text>
+<text x='535' y='516' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>no fixed plan</text>
+<text x='957' y='516' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>about every 3 years</text>
+<rect x='40' y='540' width='1120' height='50' rx='10' fill='#10151d' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='572' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>AI help</text>
+<text x='535' y='572' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Lightspeed: ask questions</text>
+<text x='957' y='572' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>also investigates alerts</text>
+<rect x='40' y='596' width='1120' height='50' rx='10' fill='#161d28' stroke='#3b475a' stroke-width='2' />
+<text x='62' y='628' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='start' fill='#e6edf3'>Post-quantum TLS</text>
+<text x='535' y='628' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='400' text-anchor='middle' fill='#a9b4c2'>introduced</text>
+<text x='957' y='628' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='20' font-weight='700' text-anchor='middle' fill='#e6edf3'>on by default</text>
+<text x='600' y='686' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='400' text-anchor='middle' fill='#a9b4c2'>Checked on 30 December 2026</text></svg>
