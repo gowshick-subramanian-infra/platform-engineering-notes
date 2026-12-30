@@ -6,9 +6,9 @@ A **Pod** is the smallest thing you can run in Kubernetes. It holds one or more 
 
 If you know these steps, you can look at a broken Pod and say **where it's stuck**. The steps are the same in Kubernetes and OpenShift.
 
-![Animated: a Pod is Pending while a node is found and the image is downloaded, then Running, then Ready, and at the end Terminating and deleted](../../images/pod-lifecycle-animated.svg)
+![Animated: seven steps side by side. A Pod is Pending while a node is found and the image is downloaded, then Running, then Ready, and at the end Terminating and deleted](../../images/pod-lifecycle-animated.svg)
 
-*The picture moves by itself. Watch the `READY` and `STATUS` columns.*
+*All seven steps are in one picture, so you don't have to wait. Watch how the phase, `READY` and `STATUS` change from one step to the next.*
 
 ## New to this? Words to know first
 

@@ -16,9 +16,9 @@ A **probe** is a small health check that finds this out. The **kubelet**, a prog
 
 The most important difference: **liveness restarts, readiness only stops traffic.**
 
-![Animated: a payment Pod starts, passes its startup probe, becomes ready and gets traffic, loses traffic when readiness fails, and is restarted when liveness fails](../../images/health-probes-animated.svg)
+![Animated: seven steps side by side. A payment Pod starts, passes its startup probe, becomes ready and gets traffic, loses traffic when readiness fails, and is restarted when liveness fails](../../images/health-probes-animated.svg)
 
-*The picture moves by itself. Watch the traffic, and the `READY` and `RESTARTS` columns.*
+*All seven steps are in one picture, so you don't have to wait. Compare the three probes, `READY` and `RESTARTS`.*
 
 ## New to this? Words to know first
 

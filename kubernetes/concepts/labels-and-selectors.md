@@ -6,9 +6,9 @@ A **label** is a small tag on an object, such as `app=web`. A **selector** finds
 
 Kubernetes uses this everywhere. A Service finds its Pods by their labels, and so does a Deployment. If a label is wrong, traffic goes to the wrong Pod, or to no Pod at all.
 
-![Animated: six selectors are tried on the same four Pods, and the matching Pods turn green each time](../../images/labels-selectors-animated.svg)
+![Animated: six selectors side by side on the same four Pods. The matching Pods are green each time](../../images/labels-selectors-animated.svg)
 
-*The picture moves by itself. It tries one selector after another on the same four Pods.*
+*All six selectors are in one picture, so you don't have to wait. The labels of the four Pods are at the top.*
 
 > The shop in this example is made up, but the problem is a common one.
 

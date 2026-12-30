@@ -6,9 +6,9 @@ Have you ever stood on a platform while full trains went past? You haven't done 
 
 A Pod in `Pending` is in the same position. It hasn't failed. It's waiting for a place to run. This page shows how to find out why, and how to fix it.
 
-![Animated: a passenger who needs two seats tries three trains. One is full, one has half a seat and one is reserved. The passenger waits, a new train arrives, and the passenger gets in](../../images/pending-trains-animated.svg)
+![Animated: eight steps side by side. A passenger who needs two seats tries three trains. One is full, one has half a seat and one is reserved. The passenger waits, a new train arrives, and the passenger gets in](../../images/pending-trains-animated.svg)
 
-*The picture moves by itself. Read the line at the bottom, and watch the label at the top right. It starts again after 32 seconds.*
+*All eight steps are in one picture, so you don't have to wait. The blue lines say what happens in Kubernetes.*
 
 > The shop in this story is made up, but the problem is a common one. The error messages come from a test cluster set up with the same numbers.
 

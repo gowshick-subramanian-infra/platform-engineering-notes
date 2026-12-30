@@ -6,9 +6,9 @@ A new version is released with a rolling update. A few minutes later, users get 
 
 A rolling update should prevent exactly this. This page explains how it works, why it can still fail, how to get back quickly, and how to stop it happening again.
 
-![Animated: a broken version is released with two settings. With maxUnavailable 0 the old Pods stay and users see no error. With 100 percent all old Pods are deleted and users get 503 until the rollback](../../images/rollout-failure-animated.svg)
+![Animated: six steps side by side. A broken version is released with two settings. With maxUnavailable 0 the old Pods stay and users see no error. With 100 percent all old Pods are deleted and users get 503 until the rollback](../../images/rollout-failure-animated.svg)
 
-*The picture moves by itself. Compare the two sides: it's the same broken version.*
+*All six steps are in one picture, so you don't have to wait. Compare the two rows: it's the same broken version.*
 
 > The payment service in this example is made up, but the problem is a common one.
 
