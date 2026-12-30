@@ -10,7 +10,7 @@ The examples are simplified, and the companies, names and numbers in them are ma
 
 ## How to use them
 
-Each page covers one topic. It starts with a picture, explains the words you need, and ends with something to try.
+Each page covers one topic. It starts with a picture, explains the words you need, and ends with something to try. Near the end you'll find the whole flow as plain text, ready to copy.
 
 **New to Kubernetes? [Start here](start-here.md).** It explains the basic words, how to read YAML, and where to practise.
 
@@ -27,6 +27,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
 | [Startup, liveness and readiness probes](openshift/concepts/health-probes.md) | Concept | Beginner | How OpenShift checks an app's health, and when it restarts it or only stops traffic |
+| [OpenShift security and RHACS](openshift/design/openshift-and-rhacs-security.md) | Design | Beginner | What OpenShift protects by itself, and what RHACS adds from build to running |
 | [Pod stuck in Pending](openshift/production-issues/pod-stuck-in-pending.md) | Production issue | Some experience | Upgrades, infra nodes, project selectors, and adding workers |
 
 ## Infrastructure basics

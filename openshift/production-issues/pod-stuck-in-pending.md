@@ -129,6 +129,96 @@ oc describe replicaset -n prod -l app=checkout
 - Check autoscaler limits before big events.
 - Watch for alerts about Pods that aren't ready, under **Observe > Alerting**.
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                       POD STUCK IN PENDING ON OPENSHIFT
+================================================================================
+
+[ 1. FIND THE REASON ]
+======================
+Purpose: Look at the Pod first, then at the nodes.
+
+  A POD STAYS IN PENDING
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Read the Event                                                            │
+│    - oc describe pod <pod> -n prod                                           │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Look at the Nodes                                                         │
+│    - oc get nodes                                                            │
+│    - Look for SchedulingDisabled or NotReady.                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. CHECK THE OPENSHIFT REASONS ]
+==================================
+Purpose: Rule out the causes that are special to OpenShift.
+
+  THE NODES ARE LISTED
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Is the Cluster Being Updated?                                             │
+│    - oc get machineconfigpool                                                │
+│    - UPDATING is True: usually wait. One worker at a time is closed.         │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Are the Free Nodes Infra Nodes?                                           │
+│    - Leave them alone. Add a worker instead.                                 │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Does the Project Have a Node Selector?                                    │
+│    - It isn't in your YAML. Look at the namespace annotations.               │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 4. Is the Disk Ready?                                                        │
+│    - oc get pvc -n prod                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. ADD A WORKER ]
+===================
+Purpose: Make room when the cluster is really full.
+
+  EVERY WORKER IS FULL
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Scale the MachineSet (Admin)                                              │
+│    - oc scale machineset <name> --replicas=<n> -n openshift-machine-api      │
+│    - On ROSA, change the machine pool instead.                               │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Wait for the Node                                                         │
+│    - oc get machines -n openshift-machine-api -w                             │
+│    - Machine is running but there's no node? Check: oc get csr               │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. The Pod Starts by Itself                                                  │
+│    - oc get pods -n prod -o wide                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. Pods go Pending every time the cluster is upgraded. What's the lasting fix?</summary>

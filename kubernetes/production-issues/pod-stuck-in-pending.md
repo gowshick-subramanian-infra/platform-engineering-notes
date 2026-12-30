@@ -247,6 +247,85 @@ kubectl get pod too-big            # Running
 kubectl delete pod too-big         # clean up
 ```
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                              POD STUCK IN PENDING
+================================================================================
+
+[ 1. FIND THE REASON ]
+======================
+Purpose: Let the event tell you why no node fits.
+
+  A POD STAYS IN PENDING
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Check the Status                                                          │
+│    - kubectl get pods -n prod                                                │
+│    - Fewer Pods than you asked for, and none Pending? Check the quota        │
+│      instead.                                                                │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Read the Event                                                            │
+│    - kubectl describe pod <pod> -n prod                                      │
+│    - Look for FailedScheduling at the bottom.                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. MATCH THE MESSAGE ]
+========================
+Purpose: Go from the message to the right fix.
+
+  YOU HAVE THE MESSAGE
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Which Message Is It?                                                      │
+│      (CPU)    Insufficient cpu/memory : lower the request, or add a node     │
+│      (TAINT)  untolerated taint       : reserved, or the node isn't healthy  │
+│      (LABEL)  didn't match selector   : fix the selector or the node's label │
+│      (DISK)   unbound PVC             : check the PVC and its StorageClass   │
+│      (CLOSED) were unschedulable      : uncordon when maintenance is done    │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Taint? Check the Node First                                               │
+│    - kubectl get nodes                                                       │
+│    - NotReady: repair the node. Don't add a toleration.                      │
+│    - Reserved: ask the owner before you add a toleration.                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. FIX AND CHECK ]
+====================
+Purpose: Make one node fit, then prove that it worked.
+
+  YOU KNOW THE CAUSE
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Change the Pod or the Nodes                                               │
+│    - Request too high: set it from real usage.                               │
+│    - Request is right: the cluster is too small. Add a node.                 │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Check the Result                                                          │
+│    - kubectl get pods -n prod -o wide                                        │
+│    - The Pod is Running, with a node name next to it.                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. A node is using 20% of its CPU, but the event says "Insufficient cpu". How?</summary>

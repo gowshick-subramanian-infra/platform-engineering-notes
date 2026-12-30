@@ -143,6 +143,95 @@ kubectl delete -f nginx.yaml
 | `ImagePullBackOff` | Step 5 | The image name is wrong, or it needs a login |
 | `CrashLoopBackOff` | After step 5 | The app starts and then stops. Check `kubectl logs <pod> --previous` |
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                        WHAT HAPPENS AFTER KUBECTL APPLY
+================================================================================
+
+[ 1. SAVE THE REQUEST ]
+=======================
+Purpose: Check what you asked for, and write it down.
+
+  YOU RUN: kubectl apply -f nginx.yaml
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. API Server Checks the Request                                             │
+│    - Who are you? Are you allowed? Is the file valid?                        │
+│    - If not: you see an error, and nothing is saved.                         │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. etcd Saves It                                                             │
+│    - The API server writes the Deployment to etcd, the cluster's database.   │
+│    - Nothing is running yet.                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. CREATE AND PLACE THE PODS ]
+================================
+Purpose: Turn the request into Pods, and find a node for each one.
+
+  THE DEPLOYMENT IS SAVED
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Controller Manager Creates the Pods                                       │
+│    - Wanted: 3. Existing: 0. So it creates a ReplicaSet, which creates 3     │
+│      Pods.                                                                   │
+│    - The Pods have no node yet. Status: Pending.                             │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Scheduler Chooses a Node                                                  │
+│    - Looks for a node with enough free CPU and memory.                       │
+│    - Writes down its choice. It doesn't start anything.                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. START THE CONTAINERS ]
+===========================
+Purpose: Run the app on the chosen node.
+
+  A POD HAS A NODE
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Kubelet Starts the Pod                                                    │
+│    - The kubelet on that node sees the new Pod.                              │
+│    - The container runtime downloads the image and starts the container.     │
+│    - Status: Running.                                                        │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Kubernetes Keeps Checking                                                 │
+│    - A Pod is deleted? The controller manager creates a new one.             │
+│    - A container crashes? The kubelet restarts it.                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+                                USEFUL COMMANDS
+================================================================================
+
+[ kubectl get deployment,replicaset,pods -l app=nginx -o wide ]
+---------------------------------------------------------------
+* Shows what was created, and on which node.
+
+[ kubectl describe pod <pod> ]
+------------------------------
+* Shows each step in the events.
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. Which part starts the container: the scheduler or the kubelet?</summary>

@@ -140,6 +140,99 @@ There's no single best answer. Many companies start in one and move over time.
 
 **Add more Pods or more nodes?** They're different. The **Horizontal Pod Autoscaler** adds Pods. If the nodes are full, those Pods wait in [Pending](../kubernetes/production-issues/pod-stuck-in-pending.md). In the cloud, a tool can add nodes as well. On-premises, you need spare servers, or you have to buy more.
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                            THREE-TIER ARCHITECTURE
+================================================================================
+
+[ 1. THE REQUEST GOES IN ]
+==========================
+Purpose: Follow one request to the database.
+
+  A USER OPENS ORDER 42
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Web Tier (NGINX, port 443)                                                │
+│    - Receives:  GET https://shop.example.com/orders/42                       │
+│    - Passes the request to the application tier.                             │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Application Tier (Tomcat, port 8080)                                      │
+│    - Checks the rules, and asks the database.                                │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Database Tier (PostgreSQL, port 5432)                                     │
+│    - Runs:  SELECT * FROM orders WHERE id = 42;                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. THE RESPONSE COMES BACK ]
+==============================
+Purpose: Return the result the same way.
+
+  THE DATABASE HAS THE ROW
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Database Tier                                                             │
+│    - Returns:  42 | Phone | Shipped                                          │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Application Tier                                                          │
+│    - Returns:  { "id": 42, "item": "Phone", "status": "Shipped" }            │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Web Tier                                                                  │
+│    - Returns the page with status 200 OK. The browser shows it.              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. CHOOSE WHERE TO RUN IT ]
+=============================
+Purpose: Answer in order, and stop at the first yes.
+
+  YOU KNOW THE THREE TIERS
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Must the Data Stay in Your Building?                                      │
+│    - Yes: on-premises. If only some of it must stay: hybrid.                 │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Own Good Servers, but Need More Room or a Second Site?                    │
+│    - Yes: hybrid.                                                            │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Does Traffic Go Up and Down a Lot, or Is It a New App?                    │
+│    - Yes: cloud.                                                             │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 4. Is the Work Steady, and Do You Have a Team to Run It?                     │
+│    - Yes: on-premises can cost less.                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. A user wants to see an old order. Which tier keeps that data, and can the user reach it directly?</summary>

@@ -112,6 +112,93 @@ curl -I https://example.com       # step 3: ask the web server for a page's head
 
 In the second answer, `200` means it worked.
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                   WHICH SERVER DOES WHAT WHEN YOU SEND MONEY
+================================================================================
+
+[ 1. REACH THE BANK ]
+=====================
+Purpose: Find the bank, and get to a free server.
+
+  YOU TAP SEND
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. DNS Server                                                                │
+│    - Your phone asks: where is bank.example.com?                             │
+│    - DNS answers with an IP address. The money never passes through DNS.     │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Load Balancer                                                             │
+│    - Receives the request, and picks a healthy server.                       │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Web Server or API Gateway                                                 │
+│    - Handles HTTPS, and passes the request to the application server.        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. CHECK AND DECIDE ]
+=======================
+Purpose: Make sure that this transfer is allowed.
+
+  THE REQUEST IS INSIDE THE BANK
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Authentication Server                                                     │
+│    - Is it really you?                                                       │
+│    - No: nothing is sent. You log in again.                                  │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Application Server                                                        │
+│    - Runs the bank's rules. It asks the other servers one by one:            │
+│        Cache server    : quick copies, such as your name                     │
+│        Database server : the official balance                                │
+│    - Not enough money, or over the limit: the transfer is refused.           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. MOVE THE MONEY AND TELL YOU ]
+==================================
+Purpose: Finish the transfer, and report the result.
+
+  THE TRANSFER IS ALLOWED
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Payment Network                                                           │
+│    - Carries the transfer to the other bank.                                 │
+│    - The other bank says no: the money comes back to you.                    │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Database Server                                                           │
+│    - Keeps the official record of the transfer.                              │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Notification Server                                                       │
+│    - Sends the SMS, email or app alert.                                      │
+│    - No SMS doesn't mean that the transfer failed. Check your balance.       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. Does your transfer pass through the DNS server?</summary>

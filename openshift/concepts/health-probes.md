@@ -200,6 +200,88 @@ Now that the technical part is clear, here is a simple way to remember it. Think
 | Is the counter open? No paper in the printer: closed for a while, same clerk | **Readiness** | No traffic for a while, and no restart |
 | Does the clerk respond at all? No: a new clerk takes over | **Liveness** | The container is restarted |
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                     STARTUP, LIVENESS AND READINESS PROBES
+================================================================================
+
+[ 1. STARTUP ]
+==============
+Purpose: Give the app time to start.
+
+  THE CONTAINER STARTS
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Only the Startup Probe Runs                                               │
+│    - Asks: has the app finished starting?                                    │
+│    - Liveness and readiness wait.                                            │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Result                                                                    │
+│      Succeeds once : the startup probe stops. Go to section 2.               │
+│      Too many fails: the container is restarted. Start here again.           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. LIVENESS AND READINESS, SIDE BY SIDE ]
+===========================================
+Purpose: Keep checking until the container stops.
+
+  THE STARTUP PROBE SUCCEEDED
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Both Run at the Same Time                                                 │
+│    - They begin together. Neither one waits for the other.                   │
+│    - LIVENESS: is the app still working?                                     │
+│        Succeeds     : nothing changes                                        │
+│        Fails 3 times: the container is RESTARTED. Go to section 1.           │
+│    - READINESS: can it take requests now?                                    │
+│        Succeeds     : the Pod is Ready and gets traffic                      │
+│        Fails 3 times: NO TRAFFIC. No restart. It keeps checking.             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. FIND A PROBE PROBLEM ]
+===========================
+Purpose: Find out which probe failed, and why.
+
+  A POD ISN'T READY, OR KEEPS RESTARTING
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Look at the Pods                                                          │
+│    - oc get pods -n banking                                                  │
+│    - 0/1 with 0 restarts: still starting, or readiness is failing.           │
+│    - RESTARTS keeps growing: liveness, startup, or the app crashes by        │
+│      itself.                                                                 │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Read the Events                                                           │
+│    - oc describe pod <pod> -n banking                                        │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Match the Message                                                         │
+│      statuscode: 503           : the app says it isn't available             │
+│      statuscode: 404           : the path is wrong                           │
+│      connection refused        : wrong port, or the app is still starting    │
+│      context deadline exceeded : the app didn't answer in time               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. A Pod shows 0/1 and Running, with 0 restarts, for an hour. Which probe do you check first?</summary>

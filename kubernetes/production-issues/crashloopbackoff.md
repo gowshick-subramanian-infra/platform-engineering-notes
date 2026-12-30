@@ -235,6 +235,95 @@ kubectl delete namespace banking
 
 More practice: [CKA notes](https://github.com/gowshick-subramanian-infra/cka-exam-preparation-notes)
 
+## The flow in one view
+
+The same steps as plain text, so you can copy them into your own notes.
+
+```text
+================================================================================
+                                CRASHLOOPBACKOFF
+================================================================================
+
+[ 1. WHAT KUBERNETES DOES ]
+===========================
+Purpose: Restart a container that stops, and wait longer each time.
+
+  THE CONTAINER STARTS
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. The Container Stops                                                       │
+│    - Something is wrong: a setting, a password, a bug, too little memory.    │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Kubernetes Restarts It                                                    │
+│    - The first restart is straight away.                                     │
+│    - Then it waits 10s, 20s, 40s, 80s, 160s, and then 5 minutes each time.   │
+│    - After 10 minutes without a crash, the count starts again.               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 2. FIND THE REASON ]
+======================
+Purpose: Read what the app said before it stopped.
+
+  YOU SEE CRASHLOOPBACKOFF
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. How Did It Stop?                                                          │
+│    - kubectl describe pod <pod> -n banking                                   │
+│    - Read Last State: the Reason and the Exit Code.                          │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. What Did It Say?                                                          │
+│    - kubectl logs <pod> -n banking --previous                                │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Match the Clue                                                            │
+│      Exit code 1        : read the error in the log                          │
+│      OOMKilled, 137     : raise the memory limit, or fix the leak            │
+│      Exit code 126, 127 : wrong command, or it isn't in the image            │
+│      Liveness failed    : correct the probe, or add a startup probe          │
+│      Completed, 0       : the app finished. Use a Job                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+[ 3. FIX IT ]
+=============
+Purpose: Help customers first, then repair the cause.
+
+  YOU KNOW THE CAUSE
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. Urgent, and the New Version Caused It?                                    │
+│    - kubectl rollout undo deployment/payment-service -n banking              │
+│    - This doesn't bring back an old ConfigMap or Secret.                     │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. Correct the Cause                                                         │
+│    - Change the wrong setting, then restart the Deployment.                  │
+│    - kubectl rollout restart deployment/payment-service -n banking           │
+└──────┬───────────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. Check for a Few Minutes                                                   │
+│    - RESTARTS stays at 0, and a test payment works.                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+```
+
 ## Check yourself
 
 <details><summary>1. You fixed the ConfigMap, but the Pod still crashes. What did you forget?</summary>
