@@ -21,6 +21,7 @@ Each page covers one topic. It starts with a picture, explains the words you nee
 | Topic | Type | Level | What you'll learn |
 |---|---|---|---|
 | [Kubernetes words](kubernetes/glossary.md) | Glossary | Beginner | The important words in simple sentences, with a moving map and picture cards |
+| [Kubernetes architecture](kubernetes/concepts/kubernetes-architecture.md) | Concept | Beginner | The control plane and the worker nodes: their components, what each one does, and how they work together |
 | [OpenShift vs Kubernetes](openshift/concepts/openshift-vs-kubernetes.md) | Concept | Beginner | What OpenShift adds to Kubernetes, side by side |
 | [What happens after `kubectl apply`?](kubernetes/concepts/deployment-flow-food-delivery.md) | Concept | Beginner | How a Deployment becomes running Pods, told as a food delivery order |
 | [Pod lifecycle](kubernetes/concepts/pod-lifecycle.md) | Concept | Beginner | What happens to a Pod from Pending to deleted, and what each STATUS word means |

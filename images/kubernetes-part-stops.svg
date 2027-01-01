@@ -1,0 +1,51 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 563' width='1200' height='563' role='img' aria-label='Diagram: what stops working when the API server, etcd, scheduler, controller manager, kubelet, container runtime, kube-proxy or cluster DNS stops'><style></style><defs><marker id='a' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#a9b4c2'/></marker><marker id='g' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#51cf66'/></marker><marker id='r' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ff6b6b'/></marker><marker id='o' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ffb454'/></marker></defs><rect width='1200' height='563' rx='18' fill='#0d1117'/><text x='60' y='72' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='44' font-weight='800' text-anchor='start' fill='#e6edf3'>What if one part stops?</text>
+<text x='60' y='110' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='24' font-weight='400' text-anchor='start' fill='#a9b4c2'>Running apps usually continue. But something else stops working</text>
+<rect x='40' y='130' width='265' height='175' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='172' y='170' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>kube-apiserver</text>
+<text x='172' y='196' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#ffb454'>control plane</text>
+<rect x='54' y='214' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='172' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>No changes possible</text>
+<text x='172' y='272' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>kubectl gets no answer</text>
+<rect x='325' y='130' width='265' height='175' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='457' y='170' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>etcd</text>
+<text x='457' y='196' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#ffb454'>control plane</text>
+<rect x='339' y='214' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='457' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>Nothing can be saved</text>
+<text x='457' y='272' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>so no changes possible</text>
+<rect x='610' y='130' width='265' height='175' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='742' y='170' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>kube-scheduler</text>
+<text x='742' y='196' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#ffb454'>control plane</text>
+<rect x='624' y='214' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='742' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>New Pods stay Pending</text>
+<text x='742' y='272' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>old Pods continue</text>
+<rect x='895' y='130' width='265' height='175' rx='16' fill='#161d28' stroke='#ffb454' stroke-width='3' />
+<text x='1027' y='170' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18.5' font-weight='800' text-anchor='middle' fill='#e6edf3'>kube-controller-manager</text>
+<text x='1027' y='196' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#ffb454'>control plane</text>
+<rect x='909' y='214' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='1027' y='244' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>Nothing is repaired</text>
+<text x='1027' y='272' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>lost Pods aren&#x27;t replaced</text>
+<rect x='40' y='325' width='265' height='175' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='172' y='365' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>kubelet</text>
+<text x='172' y='391' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#51cf66'>one node</text>
+<rect x='54' y='409' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='172' y='439' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>The node gets NotReady</text>
+<text x='172' y='467' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>its Pods are replaced later</text>
+<rect x='325' y='325' width='265' height='175' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='457' y='365' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>Container runtime</text>
+<text x='457' y='391' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#51cf66'>one node</text>
+<rect x='339' y='409' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='457' y='439' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>No container can start</text>
+<text x='457' y='467' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>on this node</text>
+<rect x='610' y='325' width='265' height='175' rx='16' fill='#161d28' stroke='#51cf66' stroke-width='3' />
+<text x='742' y='365' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>kube-proxy</text>
+<text x='742' y='391' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#51cf66'>one node</text>
+<rect x='624' y='409' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='742' y='439' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>Old rules stay</text>
+<text x='742' y='467' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>new Pods aren&#x27;t reached</text>
+<rect x='895' y='325' width='265' height='175' rx='16' fill='#161d28' stroke='#74a7ff' stroke-width='3' />
+<text x='1027' y='365' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='22' font-weight='800' text-anchor='middle' fill='#e6edf3'>Cluster DNS</text>
+<text x='1027' y='391' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='700' text-anchor='middle' fill='#74a7ff'>addon</text>
+<rect x='909' y='409' width='237' height='74' rx='10' fill='#05080d' stroke='#3b475a' stroke-width='2' />
+<text x='1027' y='439' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='18' font-weight='700' text-anchor='middle' fill='#ff6b6b'>Names aren&#x27;t found</text>
+<text x='1027' y='467' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif'  font-size='16' font-weight='400' text-anchor='middle' fill='#e6edf3'>apps can&#x27;t find each other</text><text x='1160' y='548' font-family='Inter,Segoe UI,Helvetica,Arial,sans-serif' font-size='17' text-anchor='end' fill='#a9b4c2'><tspan font-weight='700'>Gowshick Subramanian</tspan>  ·  github.com/gowshick-subramanian-infra</text>
+</svg>
